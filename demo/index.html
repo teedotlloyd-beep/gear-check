@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gear Check live demo</title>
+<meta name="claude:search" content="Interactive demo of Gear Check, a portal for requesting, approving, issuing and returning company equipment such as laptops and headsets. Switch between an employee, a manager and a gear manager and follow five guided steps. Olive, tan and orange design with cards and status labels. Uses made-up sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+:root{color-scheme:light;--olive:#4B5320;--tan:#CDBE91;--ink:#23272A;--orange:#E8590C;--red:#C62828;--paper:#F3F0E6;--soft:#5A5F55;--line:#EAE5D6;
+--icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%234B5320'/%3E%3Cpolygon points='87.40,45.44 89.05,30.86 110.95,30.86 112.60,45.44 115.59,46.21 118.54,47.16 121.43,48.26 124.26,49.53 127.01,50.94 129.68,52.51 141.14,43.37 156.63,58.86 147.49,70.32 149.06,72.99 150.47,75.74 151.74,78.57 152.84,81.46 153.79,84.41 154.56,87.40 169.14,89.05 169.14,110.95 154.56,112.60 153.79,115.59 152.84,118.54 151.74,121.43 150.47,124.26 149.06,127.01 147.49,129.68 156.63,141.14 141.14,156.63 129.68,147.49 127.01,149.06 124.26,150.47 121.43,151.74 118.54,152.84 115.59,153.79 112.60,154.56 110.95,169.14 89.05,169.14 87.40,154.56 84.41,153.79 81.46,152.84 78.57,151.74 75.74,150.47 72.99,149.06 70.32,147.49 58.86,156.63 43.37,141.14 52.51,129.68 50.94,127.01 49.53,124.26 48.26,121.43 47.16,118.54 46.21,115.59 45.44,112.60 30.86,110.95 30.86,89.05 45.44,87.40 46.21,84.41 47.16,81.46 48.26,78.57 49.53,75.74 50.94,72.99 52.51,70.32 43.37,58.86 58.86,43.37 70.32,52.51 72.99,50.94 75.74,49.53 78.57,48.26 81.46,47.16 84.41,46.21' fill='%23CDBE91'/%3E%3Ccircle cx='100' cy='100' r='31' fill='%23E8590C'/%3E%3Cpolyline points='85,101 96,112 116,88' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.5 Poppins,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+main{flex:1}h1,h2,h3,p{margin:0}h1,h2,h3,strong{font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+
+/* Demo bar: only in this demo, not in the real portal */
+.demo{background:var(--ink);color:var(--paper)}
+.demo :focus-visible{outline-color:var(--tan)}
+.demo>div{max-width:1100px;margin:auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.who{display:flex;gap:8px;flex:none}
+.who button{display:flex;flex-direction:column;align-items:flex-start;min-height:44px;padding:5px 14px;border:1px solid #6b7075;border-radius:10px;background:none;color:var(--paper);font-weight:700;font-size:15px;line-height:1.25;text-align:left}
+.who small{font-weight:400;font-size:13px;color:#d5d1c4}
+.who [aria-pressed=true]{background:var(--tan);border-color:var(--tan);color:var(--ink)}
+.who [aria-pressed=true] small{color:var(--ink)}
+.step{flex:1 1 380px;display:flex;align-items:center;gap:14px}
+.step p{flex:1;font-size:15px;line-height:1.35}
+.step small{display:block;font-size:13px;color:var(--tan)}
+.dots{display:flex;gap:4px;margin-top:5px}.dots i{height:4px;width:28px;border-radius:9px;background:#5b6065}.dots .on{background:var(--orange)}
+.demo .go{flex:none;min-height:44px;padding:8px 18px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:700}
+
+/* Portal header */
+.top{background:var(--olive);color:var(--paper)}
+.top :focus-visible{outline-color:var(--tan)}
+.top>div{max-width:1400px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:inherit;font-weight:700;font-size:19px}
+.logo i{width:42px;height:42px;background:var(--icon)}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:12px}
+.top button{white-space:nowrap;flex:none}
+.me{display:flex;align-items:center;gap:8px;font-size:15px}
+.me b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#343a16;font-size:13px}
+
+/* Portal page (same styles as the ServiceNow widget) */
+.gc{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+.hero{display:flex;align-items:center;flex-wrap:wrap;gap:24px;padding:32px;border-radius:20px;background:var(--olive);color:var(--paper)}
+.icon{width:112px;height:112px;flex:none;background:var(--icon)}
+.hero>div:nth-child(2){flex:1 1 320px}
+.hero h1{margin-bottom:4px;font-size:42px;line-height:1.1}
+.hero .tag{margin-bottom:12px;font-weight:700;color:var(--tan)}
+.btn{min-height:44px;padding:10px 24px;border:0;border-radius:12px;background:var(--orange);color:#fff;font-size:17px;font-weight:700}
+.btn:hover{background:#C94A06}.hero .btn{padding:14px 28px;font-size:19px}
+.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--olive)}.btn.alt:hover{background:var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.tile{display:block;padding:20px;border:0;border-radius:16px;background:var(--tan);text-align:left;vertical-align:top}
+.tile{display:flex;flex-direction:column;align-items:flex-start}
+.tile:hover{background:#C0AF7C}
+.tile .fa{margin-bottom:10px;font-size:28px;color:var(--olive)}
+.tile strong{font-size:18px}.tile span{font-size:14px}
+.tile .late{padding:1px 10px;border-radius:99px;background:var(--red);color:#fff;font-weight:700}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.panel{padding:24px;border:1px solid #DDD6C1;border-radius:16px;background:#fff;scroll-margin-top:16px}
+.panel h2{margin-bottom:8px;font-size:22px;line-height:1.3;color:var(--olive)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.row>strong{flex:none}.row .nb{white-space:nowrap}
+.row.new{background:linear-gradient(90deg,transparent,#fbeadf 6%,#fbeadf 94%,transparent)}
+.sub{display:block;font-size:14px;color:var(--soft)}
+.empty{margin-top:8px;color:var(--soft)}
+.pill{flex:none;padding:4px 12px;border-radius:99px;background:var(--line);font-size:13px;font-weight:700}
+.ok{background:var(--olive);color:#fff}.wait{background:var(--tan)}.bad{background:var(--red);color:#fff}
+.approve{margin-top:20px;border:2px solid var(--orange)}
+.approve>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.approve h2,.desk h2{margin:0}.approve .btn,.desk .btn{flex:none}
+.desk{margin-top:20px}.desk>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* Form, approvals, article, gear desk */
+.narrow{max-width:760px;margin:auto}
+.page h1{font-size:32px;line-height:1.2;color:var(--olive)}
+.page h1+p{margin:6px 0 20px}
+.back{min-height:44px;padding:0;border:0;background:none;color:var(--olive);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+label{display:block;margin-top:16px;font-weight:600}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:9px 12px;border:1px solid #8a8d80;border-radius:10px;background:#fff;font-size:16px;font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hint{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--paper);font-size:15px}
+.err{margin-top:12px;color:var(--red);font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.row .acts{margin:0;flex:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tabs button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--line);font-weight:600;font-size:15px}
+.tabs [aria-pressed=true]{background:var(--olive);color:#fff}
+.issue{display:flex;gap:12px;align-items:center;flex:0 1 480px}
+.issue select{margin:0;flex:1}.issue .btn{flex:none}
+.mail{margin:0 0 12px;padding:14px 16px;border-radius:10px;background:var(--paper);font-size:15px}
+summary{cursor:pointer;padding:8px 0;font-weight:600;color:var(--olive)}
+.bars{display:grid;grid-template-columns:max-content 1fr 2ch;gap:10px 12px;align-items:center;font-size:15px}
+.bars i{display:block;height:24px;border-radius:6px;background:var(--olive);min-width:3px}
+.donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.donut svg{width:190px;flex:none}
+.donut li{list-style:none;margin:4px 0}.donut ul{margin:0;padding:0}
+.donut li i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px}
+ol.how{margin:0;padding-left:1.3em}ol.how li{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9;width:max-content;max-width:calc(100vw - 32px);padding:14px 20px;border-radius:12px;background:var(--ink);color:#fff;font-size:15px;box-shadow:0 6px 24px #0005}
+.toast:empty{display:none}
+.next{outline:3px solid var(--orange)!important;outline-offset:3px;animation:pulse 1.4s ease-in-out infinite}
+.top .next{outline-offset:-2px;animation:none;background:#3a4118}
+@keyframes pulse{50%{outline-offset:7px}}
+@media(prefers-reduced-motion:reduce){.next{animation:none}}
+.hit{outline:4px solid var(--orange)!important;outline-offset:4px}
+footer{background:var(--olive);color:var(--paper);font-size:15px}
+footer>div{max-width:1100px;margin:auto;padding:24px 16px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer p{flex:1 1 420px}
+footer button{min-height:44px;padding:8px 18px;border:2px solid var(--tan);border-radius:10px;background:none;color:var(--paper);font-weight:600}
+@media(max-width:991px){.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.row.stack{flex-direction:column;align-items:stretch}.issue{flex:auto}}
+@media(max-width:600px){
+.demo>div{padding:10px 12px}.who{width:100%}.who button{flex:1;padding:5px 10px}.step{flex:1 1 100%}
+.gc{padding:12px 14px 32px}.hero{gap:16px;padding:20px}.icon{width:72px;height:72px;margin:-8px}
+.hero>div:nth-child(2){flex:1 1 100%}.hero h1{font-size:32px}.hero .btn{flex:1 1 100%}
+.tiles{gap:12px;margin:12px 0}.tile{padding:14px}.tile strong{font-size:16px}
+.panels{grid-template-columns:1fr;gap:12px}.panel{padding:18px}.page h1{font-size:27px}
+.me span{display:none}.issue{flex-direction:column;align-items:stretch}.top nav{gap:4px}}
+</style>
+</head>
+<body>
+<aside class="demo" aria-label="Demo guide"><div>
+  <div class="who" id="who" role="group" aria-label="View as"></div>
+  <div class="step" id="step"></div>
+</div></aside>
+<header class="top"><div>
+  <button class="logo" data-go="home"><i></i>Gear Check</button>
+  <nav id="nav"></nav>
+</div></header>
+<main id="main"></main>
+<footer><div>
+  <p>This is a demo with made-up people and gear. Nothing you type is sent anywhere. The working app runs on ServiceNow, with the same home page and Gear desk page.</p>
+  <button data-reset>Start over</button>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const money = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// Dates are relative to today, so the demo never looks out of date
+const day = n => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+};
+const LIMIT = 200, LOAN = 30;
+const PEOPLE = {
+  elena: { name: 'Elena Employee', role: 'Employee', init: 'EE', boss: 'marcus' },
+  marcus: { name: 'Marcus Manager', role: 'Manager', init: 'MM', manager: true },
+  gina: { name: 'Gina Gear', role: 'Gear team', init: 'GG', manager: true }
+};
+const CATEGORIES = ['Laptop', 'Headset', 'Badge', 'Monitor', 'Other'];
+const SAMPLE = { category: 'Laptop', quantity: 1, reason: 'My laptop is too slow for video calls.', cost: 1475 };
+
+const fresh = () => ({
+  me: 'elena', view: 'home', tab: 'ready', next: 18, done: [], draft: {}, mine: null,
+  requests: [
+    [2, 'Laptop', 'Replacement for broken screen.', 1200, 'Returned'],
+    [3, 'Headset', 'Headset stopped working.', 150, 'Fulfilled', 'HS-001'],
+    [4, 'Laptop', 'I just want a new one.', 900, 'Rejected'],
+    [6, 'Laptop', 'My laptop fell apart.', 500, 'Approved'],
+    [7, 'Headset', 'I can’t hear out of one of the ears.', 400, 'Approved'],
+    [15, 'Badge', 'I lost my badge.', 25, 'Approved'],
+    [16, 'Laptop', 'Need a loaner laptop for training week.', 250, 'Pending approval']
+  ].map(([n, category, reason, cost, state, gear]) => ({ n, by: 'elena', category, reason, cost, state, gear, approver: cost > LIMIT ? 'marcus' : null })),
+  gear: [
+    ['LT-001', 'Dell Latitude 5440 Laptop', 'Laptop', 'In stock'],
+    ['LT-002', 'Dell Latitude 5440 Laptop', 'Laptop', 'Issued', 'marcus', day(12)],
+    ['LT-003', 'Dell Latitude 5440 Laptop', 'Laptop', 'Issued', 'elena', day(-23)],
+    ['LT-004', 'Dell Latitude 5440 Laptop', 'Laptop', 'In stock'],
+    ['LT-005', 'Dell Latitude 5400 Laptop', 'Laptop', 'Retired'],
+    ['HS-001', 'Jabra Evolve2 Headset', 'Headset', 'Issued', 'elena', day(23)],
+    ['HS-002', 'Jabra Evolve2 Headset', 'Headset', 'Issued', 'elena', day(17)],
+    ['HS-003', 'Jabra Evolve2 Headset', 'Headset', 'In stock'],
+    ['BD-001', 'Building Access Badge', 'Badge', 'In stock'],
+    ['BD-002', 'Building Access Badge', 'Badge', 'Issued', 'marcus', day(2)],
+    ['MN-001', 'Dell 27 Inch Monitor', 'Monitor', 'In stock'],
+    ['DK-001', 'Dell Docking Station', 'Other', 'In stock']
+  ].map(([tag, name, category, state, holder, due]) => ({ tag, name, category, state, holder: holder || null, due: due || null }))
+});
+
+const STEPS = [
+  { id: 'ask', me: 'elena', view: 'request', hit: '#fill', open: '.hero .btn', how: 'Click Request gear.', text: 'Enter a laptop that costs more than $200, then click Submit.' },
+  { id: 'approve', me: 'marcus', view: 'approvals', hit: '[data-yes]', open: '.approve .btn', how: 'Click Review to see the request.', text: 'Click Approve next to Elena’s laptop.' },
+  { id: 'issue', me: 'gina', view: 'desk', tab: 'ready', hit: '[data-issue]', open: '.desk .btn', how: 'Click Open in the Gear desk box.', tabName: 'Ready to issue', text: 'Pick a laptop from stock, then click Issue gear.' },
+  { id: 'see', me: 'elena', view: 'home', hit: '#gear', text: 'Find the laptop in My gear.' },
+  { id: 'return', me: 'gina', view: 'desk', tab: 'issued', hit: '[data-checkin]', open: '.desk .btn', how: 'Click Open in the Gear desk box.', tabName: 'Issued', text: 'Click Check in next to the laptop.' }
+];
+
+const KEY = 'gear-check-demo-1';
+let S = fresh();
+try { S = { ...S, ...JSON.parse(sessionStorage.getItem(KEY) || '{}') }; } catch (e) { /* start fresh */ }
+
+const grq = n => 'GRQ' + String(1000 + n).padStart(7, '0');
+const isLate = g => g.state === 'Issued' && g.due < day(0);
+const nextStep = () => STEPS.find(s => !S.done.includes(s.id));
+// The one thing to click next, based on where the visitor is now
+function hintFor(s) {
+  const who = PEOPLE[s.me].name.split(' ')[0];
+  if (S.me !== s.me) return { text: `Click ${who} to ${{ ask: 'request a laptop', approve: 'approve the laptop', issue: 'issue the laptop', see: 'see the laptop arrive', return: 'check the laptop back in' }[s.id]}.`, sel: `[data-me=${s.me}]` };
+  if (S.view !== s.view) {
+    return S.view === 'home' ? { text: s.how, sel: s.open } : { text: 'Click Gear Check at the top to go home.', sel: '.logo' };
+  }
+  if (s.tab && S.tab !== s.tab) return { text: `Click the ${s.tabName} tab.`, sel: `[data-tab=${s.tab}]` };
+  return { text: s.text };
+}
+const pill = s => ({ Approved: 'ok', Fulfilled: 'ok', New: 'wait', 'Pending approval': 'wait' }[s] || '');
+const waiting = () => S.requests.filter(r => r.state === 'Pending approval' && r.approver === S.me);
+
+// ---- Pages ----
+const pages = {
+  home() {
+    const reqs = S.requests.filter(r => r.by === S.me).sort((a, b) => b.n - a.n);
+    const gear = S.gear.filter(g => g.holder === S.me).sort((a, b) => a.due < b.due ? -1 : 1);
+    const open = reqs.filter(r => ['New', 'Pending approval', 'Approved'].includes(r.state)).length;
+    const late = gear.filter(isLate).length, wait = waiting();
+    return `<div class="gc">
+  <section class="hero"><div class="icon"></div>
+    <div><h1 tabindex="-1">Gear Check</h1><p class="tag">Easy to request. Simple to manage. Always in sight.</p>
+    <p>Welcome, ${PEOPLE[S.me].name}. What do you need today?</p></div>
+    <button class="btn" data-go="request">Request gear</button></section>
+  ${wait.length ? `<section class="panel approve"><div><h2>Needs my approval (${wait.length})</h2><button class="btn" data-go="approvals">Review</button></div>
+    ${wait.map(r => `<div class="row"><div><strong>${PEOPLE[r.by].name}: ${esc(r.category)}</strong><span class="sub">${grq(r.n)} · ${esc(r.reason)}</span></div><strong>${money(r.cost)}</strong></div>`).join('')}</section>` : ''}
+  ${PEOPLE[S.me].manager ? `<section class="panel desk"><div><div><h2>Gear desk</h2><span class="sub">${S.requests.filter(r => r.state === 'Approved').length} ready to issue · ${S.gear.filter(isLate).length} overdue</span></div><button class="btn" data-go="desk">Open</button></div></section>` : ''}
+  <nav class="tiles" aria-label="Gear Check shortcuts">
+    <button class="tile" data-go="request"><i class="fa fa-plus-circle" aria-hidden="true"></i><strong>Request gear</strong><span>Laptops, headsets, badges and more</span></button>
+    <button class="tile" data-jump="requests"><i class="fa fa-list-alt" aria-hidden="true"></i><strong>My requests</strong><span>${open} open</span></button>
+    <button class="tile" data-jump="gear"><i class="fa fa-laptop" aria-hidden="true"></i><strong>My gear</strong>${late ? `<span class="late">${late} overdue</span>` : `<span>${gear.length} checked out</span>`}</button>
+    <button class="tile" data-go="article"><i class="fa fa-book" aria-hidden="true"></i><strong>How it works</strong><span>Request and return, step by step</span></button></nav>
+  <div class="panels">
+    <section class="panel" id="requests" tabindex="-1"><h2>My requests</h2>
+      ${reqs.slice(0, 5).map(r => `<div class="row${r.n === S.mine ? ' new' : ''}"><div><strong>${esc(r.category)}</strong><span class="sub">${grq(r.n)} · ${money(r.cost)}</span></div><span class="pill ${pill(r.state)}">${r.state}</span></div>`).join('') || '<p class="empty">No requests yet. Click Request gear to start one.</p>'}</section>
+    <section class="panel" id="gear" tabindex="-1"><h2>My gear</h2>
+      ${gear.map(g => `<div class="row${g.fresh ? ' new' : ''}"><div><strong>${g.name}</strong><span class="sub">${g.tag} · <span class="nb">Due back ${g.due}</span></span></div><span class="pill ${isLate(g) ? 'bad' : 'ok'}">${isLate(g) ? 'Overdue' : 'Issued'}</span></div>`).join('') || '<p class="empty">Nothing is checked out to you right now.</p>'}</section>
+  </div></div>`;
+  },
+
+  request() {
+    const d = S.draft;
+    return `<div class="gc page"><div class="narrow"><button class="back" data-go="home">Back to home</button>
+  <form class="panel" id="form" novalidate><h1 tabindex="-1">Request gear</h1><p>Request a laptop, headset, badge, or other equipment.</p>
+    <button type="button" class="btn alt" id="fill">Fill in a sample laptop</button>
+    <div class="two"><label>Category<select id="category">${CATEGORIES.map(c => `<option${c === d.category ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
+    <label>Quantity<input id="quantity" type="number" min="1" value="${esc(d.quantity ?? 1)}"></label></div>
+    <label>Reason<textarea id="reason" rows="2">${esc(d.reason ?? '')}</textarea></label>
+    <label>Estimated cost (USD)<input id="cost" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(d.cost ?? '')}"></label>
+    <p class="hint" id="hint"></p><p class="err" id="err" role="alert"></p>
+    <div class="acts"><button class="btn" id="submit">Submit</button></div></form></div></div>`;
+  },
+
+  approvals() {
+    const w = waiting().sort((a, b) => a.n - b.n);
+    return `<div class="gc page"><button class="back" data-go="home">Back to home</button><section class="panel"><h1 tabindex="-1">Needs my approval</h1><p>Requests over ${money(LIMIT).replace('.00', '')} come to the requester’s manager.</p>
+  ${w.map(r => `<div class="row stack${r.n === S.mine ? ' new' : ''}"><div><strong>${PEOPLE[r.by].name}: ${esc(r.category)}, ${money(r.cost)}</strong><span class="sub">${grq(r.n)} · ${esc(r.reason)}</span></div>
+    <div class="acts"><button class="btn" data-yes="${r.n}" aria-label="Approve ${grq(r.n)}">Approve</button><button class="btn alt" data-no="${r.n}" aria-label="Reject ${grq(r.n)}">Reject</button></div></div>`).join('') || '<p class="empty">All caught up. Nothing is waiting on you.</p>'}</section></div>`;
+  },
+
+  article() {
+    return `<div class="gc page"><div class="narrow"><button class="back" data-go="home">Back to home</button><article class="panel"><h1 tabindex="-1">How to request and return gear</h1><p>From asking to returning, in five steps.</p>
+  <ol class="how"><li><strong>Request it.</strong> Click Request gear and tell us what you need, why, and what it costs.</li>
+  <li><strong>Get approval.</strong> $200 or less is approved automatically. Anything over $200 goes to your manager.</li>
+  <li><strong>Pick it up.</strong> The gear team issues an item to you. It shows up under My gear.</li>
+  <li><strong>Watch the date.</strong> Gear is due back in ${LOAN} days. If it runs late, you get a reminder email every day.</li>
+  <li><strong>Bring it back.</strong> The gear team checks it in, and it is ready for the next person.</li></ol></article></div></div>`;
+  },
+
+  desk() {
+    const ready = S.requests.filter(r => r.state === 'Approved').sort((a, b) => b.n - a.n);
+    const issued = S.gear.filter(g => g.state === 'Issued').sort((a, b) => (b.fresh || 0) - (a.fresh || 0) || (a.due < b.due ? -1 : 1));
+    const late = issued.filter(isLate), stock = S.gear.filter(g => g.state === 'In stock');
+    const tabs = [['ready', `Ready to issue (${ready.length})`], ['issued', `Issued (${issued.length})`], ['late', `Overdue (${late.length})`], ['stock', `In stock (${stock.length})`], ['board', 'Dashboard']];
+    const item = (g, right, cls = '') => `<div class="row${cls}${g.fresh ? ' new' : ''}"><div><strong>${g.name}</strong><span class="sub">${g.tag}${g.holder ? ` · ${PEOPLE[g.holder].name} · <span class="nb">Due back ${g.due}</span>` : ''}</span></div>${right}</div>`;
+    const none = t => `<p class="empty">${t}</p>`;
+    const body = {
+      ready: () => ready.map(r => {
+        const pick = [...stock].sort((a, b) => (b.category === r.category) - (a.category === r.category));
+        return `<div class="row stack${r.n === S.mine ? ' new' : ''}"><div><strong>${PEOPLE[r.by].name}: ${esc(r.category)}</strong><span class="sub">${grq(r.n)} · ${money(r.cost)} · ${esc(r.reason)}</span></div>
+      <div class="issue">${pick.length ? `<select aria-label="Gear for ${grq(r.n)}" id="pick${r.n}">${pick.map(g => `<option value="${g.tag}">${g.tag} · ${g.name}</option>`).join('')}</select><button class="btn" data-issue="${r.n}">Issue gear</button>` : '<span class="sub">Nothing is in stock</span>'}</div></div>`;
+      }).join('') || none('No approved requests are waiting.'),
+      issued: () => issued.map(g => item(g, `<div class="acts"><button class="btn" data-checkin="${g.tag}" aria-label="Check in ${g.tag}">Check in</button></div>`, ' stack')).join('') || none('Everything is back in stock.'),
+      late: () => late.map(g => item(g, '<span class="pill bad">Overdue</span>') + `<details><summary>See the reminder email</summary><div class="mail"><strong>Gear check: your item is overdue</strong><br>To: ${PEOPLE[g.holder].name}<br>Your ${g.name} was due back on ${g.due}.</div></details>`).join('') || none('Nothing is overdue.'),
+      stock: () => stock.map(g => item(g, '<span class="pill ok">In stock</span>')).join('') || none('Nothing is in stock.'),
+      board: () => board()
+    }[S.tab]();
+    return `<div class="gc page"><button class="back" data-go="home">Back to home</button><h1 tabindex="-1">Gear desk</h1><p>Issue gear, check it in, and see what is out.</p>
+  <div class="tabs" role="group" aria-label="Lists">${tabs.map(([id, t]) => `<button data-tab="${id}" aria-pressed="${id === S.tab}">${t}</button>`).join('')}</div>
+  ${S.tab === 'board' ? body : `<section class="panel">${body}</section>`}</div>`;
+  }
+};
+
+function board() {
+  const count = (list, names) => names.map(n => [n, list.filter(x => x.state === n).length]);
+  const g = count(S.gear, ['In stock', 'Issued', 'Retired']), colors = ['#4B5320', '#CDBE91', '#8a8d80'];
+  const r = count(S.requests, ['New', 'Pending approval', 'Approved', 'Rejected', 'Fulfilled', 'Returned']);
+  const top = Math.max(...r.map(x => x[1])), C = 2 * Math.PI * 70;
+  let at = 0;
+  const arcs = g.map(([n, v], i) => { const len = v / S.gear.length * C, s = `<circle r="70" cx="100" cy="100" fill="none" stroke="${colors[i]}" stroke-width="34" stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-at}" transform="rotate(-90 100 100)"/>`; at += len; return s; }).join('');
+  return `<div class="panels"><section class="panel"><h2>Gear by state</h2><div class="donut"><svg viewBox="0 0 200 200" role="img" aria-label="${g.map(x => x.join(' ')).join(', ')}">${arcs}<text x="100" y="112" text-anchor="middle" font-size="36" font-weight="700" fill="#23272A">${S.gear.length}</text></svg>
+  <ul>${g.map(([n, v], i) => `<li><i style="background:${colors[i]}"></i>${n}: <strong>${v}</strong></li>`).join('')}</ul></div></section>
+  <section class="panel"><h2>Requests by state</h2><div class="bars">${r.map(([n, v]) => `<span>${n}</span><i style="width:${v / top * 100}%"></i><strong>${v}</strong>`).join('')}</div></section></div>`;
+}
+
+// ---- Drawing ----
+function draw(focus) {
+  const p = PEOPLE[S.me];
+  if (S.me === 'elena' && S.view === 'home' && S.done.includes('issue')) finish('see');
+  $('who').innerHTML = Object.entries(PEOPLE).map(([id, x]) => `<button data-me="${id}" aria-pressed="${id === S.me}">${x.name.split(' ')[0]}<small>${x.role}</small></button>`).join('');
+  const s = nextStep(), n = STEPS.indexOf(s), tip = s && hintFor(s);
+  $('step').innerHTML = `<p><small>${s ? `Try it: step ${n + 1} of ${STEPS.length}` : 'All five steps done'}</small>${s ? tip.text : 'You took a laptop from request to return. Keep exploring!'}
+    <span class="dots" aria-hidden="true">${STEPS.map(x => `<i class="${S.done.includes(x.id) ? 'on' : ''}"></i>`).join('')}</span></p>
+    ${s ? '<button class="go" data-guide>Show me</button>' : '<button class="go" data-reset>Start over</button>'}`;
+  $('nav').innerHTML = `<div class="me"><b aria-hidden="true">${p.init}</b><span>${p.name}</span></div>`;
+  $('main').innerHTML = pages[S.view]();
+  if (tip && tip.sel) document.querySelector(tip.sel)?.classList.add('next');
+  if (S.view === 'request') hint();
+  if (focus) { scrollTo(0, 0); $('main').querySelector('h1').focus({ preventScroll: true }); }
+  save();
+}
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* private mode */ } };
+const finish = id => { if (!S.done.includes(id)) S.done.push(id); };
+function go(view) { S.view = view === 'desk' && !PEOPLE[S.me].manager ? 'home' : view; draw(true); }
+let timer;
+function toast(t) { $('toast').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('toast').textContent = ''; }, 5000); }
+function hint() {
+  const c = $('cost').value;
+  $('hint').textContent = c === '' ? 'Costs of $200 or less are approved automatically. Anything over $200 goes to your manager.'
+    : Number(c) > LIMIT ? `${money(c)} is over $200, so your manager will need to approve it.` : `${money(c)} is $200 or less, so it will be approved automatically.`;
+}
+function mark(sel) { const el = document.querySelector(sel); if (!el) return; el.classList.add('hit'); el.scrollIntoView({ block: 'center' }); setTimeout(() => el.classList.remove('hit'), 3500); }
+
+// ---- What each button does ----
+function submit() {
+  const d = S.draft = { category: $('category').value, quantity: Number($('quantity').value), reason: $('reason').value.trim(), cost: $('cost').value };
+  const miss = !d.reason ? ['reason', 'Please add a reason.'] : d.cost === '' || !(Number(d.cost) >= 0) ? ['cost', 'Please add an estimated cost.'] : !(d.quantity >= 1) ? ['quantity', 'Quantity must be at least 1.'] : null;
+  if (miss) { $('err').textContent = miss[1]; $(miss[0]).focus(); return; }
+  const r = { n: S.next++, by: S.me, category: d.category, reason: d.reason, cost: Number(d.cost), state: 'New', approver: null };
+  S.requests.push(r); S.mine = r.n; S.draft = {};
+  // Same rule as the approval flow in ServiceNow
+  if (r.cost > LIMIT) { r.state = 'Pending approval'; r.approver = PEOPLE[r.by].boss || null; } else r.state = 'Approved';
+  if (r.cost > LIMIT && r.approver) finish('ask');
+  go('home');
+  toast(r.state === 'Approved' ? `${grq(r.n)} was approved automatically.` : r.approver ? `${grq(r.n)} was sent to ${PEOPLE[r.approver].name}.` : `${grq(r.n)} is pending. Only Elena has a manager set up in this demo.`);
+}
+function decide(n, yes) {
+  const r = S.requests.find(x => x.n === n);
+  r.state = yes ? 'Approved' : 'Rejected';
+  if (yes) finish('approve');
+  draw(true);
+  toast(`${grq(n)} was ${yes ? 'approved. It is ready for the gear team.' : 'rejected.'}`);
+}
+function issue(n) {
+  const r = S.requests.find(x => x.n === n), g = S.gear.find(x => x.tag === $('pick' + n).value);
+  S.gear.forEach(x => { x.fresh = 0; });
+  Object.assign(g, { state: 'Issued', holder: r.by, due: day(LOAN), fresh: 1 });
+  r.state = 'Fulfilled'; r.gear = g.tag;
+  finish('issue'); S.tab = 'issued'; draw(true);
+  toast(`${g.tag} was issued to ${PEOPLE[r.by].name}. Due back ${g.due}.`);
+}
+function checkIn(tag) {
+  const g = S.gear.find(x => x.tag === tag), r = S.requests.find(x => x.gear === tag && x.state === 'Fulfilled');
+  Object.assign(g, { state: 'In stock', holder: null, due: null, fresh: 0 });
+  if (r) r.state = 'Returned';
+  if (S.done.includes('issue')) finish('return');
+  draw(true);
+  toast(`${tag} is back in stock.`);
+}
+function guide() {
+  const s = nextStep();
+  // If someone is ahead of or behind the steps, start them where there is work to do
+  S.me = s.me; S.view = s.view; if (s.tab) S.tab = s.tab;
+  draw(true); toast('');
+  // Point at the request made in this demo when there is one
+  const mine = s.id === 'approve' ? `[data-yes="${S.mine}"]` : s.id === 'issue' ? `[data-issue="${S.mine}"]` : s.hit;
+  if (document.querySelector(mine)) mark(mine);
+  else if (document.querySelector(s.hit)) mark(s.hit);
+  else toast('Nothing is waiting here. Click Start over at the bottom to reset the demo.');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.me) { S.me = d.me; S.view = 'home'; draw(true); toast(''); }
+  else if (d.go) { go(d.go); toast(''); }
+  else if (d.jump) { $(d.jump).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $(d.jump).focus({ preventScroll: true }); }
+  else if (d.tab) { S.tab = d.tab; draw(); document.querySelector(`[data-tab=${d.tab}]`).focus(); }
+  else if (d.yes) decide(Number(d.yes), true);
+  else if (d.no) decide(Number(d.no), false);
+  else if (d.issue) issue(Number(d.issue));
+  else if (d.checkin) checkIn(d.checkin);
+  else if ('guide' in d) guide();
+  else if ('reset' in d) { S = fresh(); draw(true); toast('The demo is back to the start.'); }
+  else if (b.id === 'fill') { S.draft = { ...SAMPLE }; draw(); mark('#submit'); }
+});
+document.addEventListener('submit', e => { e.preventDefault(); submit(); });
+document.addEventListener('input', e => {
+  if (!e.target.closest('#form')) return;
+  S.draft[e.target.id] = e.target.value; $('err').textContent = ''; hint(); save();
+});
+
+const start = d => { if (d && d.S) S = d.S; draw(); };
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => ({ S }));
+if (hot && hot.ready) hot.ready(start); else start(hot && hot.data);
+}
+</script>
+</body>
+</html>
