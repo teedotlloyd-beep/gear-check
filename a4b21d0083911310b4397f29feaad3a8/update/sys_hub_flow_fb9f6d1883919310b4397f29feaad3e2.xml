@@ -1,0 +1,507 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_hub_flow">
+    <sys_hub_flow action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,timeFromCreateToActivate=5203000,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>reminder that a gear is overdue.</description>
+        <display_name_after_preview/>
+        <flow_priority>MEDIUM</flow_priority>
+        <generation_source/>
+        <internal_name>overdue_gear_reminder</internal_name>
+        <label_cache>[{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.due_back","label":"2 - For Each➛Gear Record➛Due back","reference":"","reference_display":"Due back","type":"glide_date","base_type":"glide_date","parent_table_name":"x_2225490_gear_c_0_gear","column_name":"due_back","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":[null]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.name","label":"2 - For Each➛Gear Record➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"x_2225490_gear_c_0_gear","column_name":"name","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":[null]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.assigned_to.email","label":"2 - For Each➛Gear Record➛Assigned to➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":["ah_to"]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item","label":"2 - For Each➛Gear Record","reference":"x_2225490_gear_c_0_gear","reference_display":"Gear","type":"reference","base_type":"reference","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"b84dbad6-0e10-49d4-8ced-0ab111a7ed21.Records","label":"1 - Look Up Records➛Gear Records","reference":"x_2225490_gear_c_0_gear","reference_display":"Gear","type":"records","base_type":"records","usedInstances":{"01f0fafd-31ab-4557-a257-e21442d6df15":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Daily_1.run_start_date_time","label":"Trigger - Run Daily ➛Run Start Date/Time","type":"glide_date_time","base_type":"glide_date_time","usedInstances":{"b84dbad6-0e10-49d4-8ced-0ab111a7ed21":[null]},"attributes":{"test_input_hidden":"true"}}]</label_cache>
+        <master_snapshot>0273cad883159310b4397f29feaad336</master_snapshot>
+        <master_snapshot_digest/>
+        <name>Overdue gear reminder</name>
+        <natlang/>
+        <outputs/>
+        <pre_compiled>false</pre_compiled>
+        <remote_trigger_id>da73cad883159310b4397f29feaad371</remote_trigger_id>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <show_draft_actions>false</show_draft_actions>
+        <show_triggered_flows>false</show_triggered_flows>
+        <status>published</status>
+        <substatus/>
+        <sys_class_name>sys_hub_flow</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:28:05</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>fb9f6d1883919310b4397f29feaad3e2</sys_id>
+        <sys_mod_count>20</sys_mod_count>
+        <sys_name>Overdue gear reminder</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sys_hub_flow_fb9f6d1883919310b4397f29feaad3e2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <type>flow</type>
+        <updation_source/>
+        <version>2</version>
+        <version_record>6a73cad883159310b4397f29feaad3ec</version_record>
+    </sys_hub_flow>
+    <sys_translated_text action="delete_multiple" query="documentkey=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_variable_value action="delete_multiple" query="document_key=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_flow_timer_trigger action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <day_of_month>1</day_of_month>
+        <day_of_week/>
+        <name/>
+        <published_version/>
+        <run_period/>
+        <run_start>2026-12-17 16:54:49</run_start>
+        <sys_class_name>sys_flow_timer_trigger</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>da73cad883159310b4397f29feaad371</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <time>1970-01-01 16:00:00</time>
+        <timer_type>11</timer_type>
+        <trigger_definition display_value="Daily">89142dc0c32222002841b63b12d3ae8a</trigger_definition>
+    </sys_flow_timer_trigger>
+    <sys_flow_trigger_auto_script action="delete_multiple" query="name=Trigger:da73cad883159310b4397f29feaad371^sys_idNOT IN9673cad883159310b4397f29feaad372"/>
+    <sys_flow_trigger_auto_script action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <advanced>false</advanced>
+        <business_calendar/>
+        <condition/>
+        <conditional>false</conditional>
+        <entered_run_end/>
+        <entered_run_start/>
+        <entered_time/>
+        <max_drift/>
+        <name>Trigger:da73cad883159310b4397f29feaad371</name>
+        <offset/>
+        <offset_type>0</offset_type>
+        <repeat_every/>
+        <run_as display_value="System Administrator">6816f79cc0a8016401c5a33be04be441</run_as>
+        <run_as_tz/>
+        <run_dayofmonth>1</run_dayofmonth>
+        <run_dayofweek/>
+        <run_daysofweek/>
+        <run_end/>
+        <run_month/>
+        <run_period/>
+        <run_start>2026-12-17 16:54:49</run_start>
+        <run_time>1970-01-01 16:00:00</run_time>
+        <run_type>daily</run_type>
+        <run_weekinmonth/>
+        <script><![CDATA[sn_flow_trigger.FlowTriggerAPI.fireTimerTrigger('da73cad883159310b4397f29feaad371');]]></script>
+        <sys_class_name>sys_flow_trigger_auto_script</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>9673cad883159310b4397f29feaad372</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <time_zone/>
+        <trigger display_value="">da73cad883159310b4397f29feaad371</trigger>
+        <upgrade_safe>true</upgrade_safe>
+    </sys_flow_trigger_auto_script>
+    <sys_trigger_runner_mapping action="delete_multiple" query="identifier=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT IN7b9f6d1883919310b4397f29feaad3e7"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>fb9f6d1883919310b4397f29feaad3e2</id>
+        <name>Overdue gear reminder</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:28:05</sys_created_on>
+        <sys_id>7b9f6d1883919310b4397f29feaad3e7</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 15:28:05</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=7b9f6d1883919310b4397f29feaad3e7"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT IN79df655883919310b4397f29feaad3ff"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">fb9f6d1883919310b4397f29feaad3e2</flow>
+        <generation_source/>
+        <name>Daily</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:29:02</sys_created_on>
+        <sys_id>79df655883919310b4397f29feaad3ff</sys_id>
+        <sys_mod_count>3</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:51:43</sys_updated_on>
+        <trigger_definition display_value="Daily">89142dc0c32222002841b63b12d3ae8a</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/21STWvcMBD9K0XnjZF3kzb1rRAWemgDyZJLCGYsjXcFo4/K8iZuyH/vyFaWfFToMm80b9576P5ZEHRIohE7Y1GshHEJowPaTQEZ3ZPR2KalZ8FpSD5OoklxxJXoo7c7tIEg8eMeaGDQR41RNLWUK3EEGvF2Gn5q5mIGBzazFr65y2X9/Zs8kzXfL/KykZIvd9XBkI7oRHP/sBIBIs+mzPz8oWUy+Qb0OWol1WbNR8r15Xndfd109VpvAPGCCT84fa8l/cfvWyf4lNBp1Cebn8KICPra0XR6ceAsF9sWngbzFwtVxB5ZvMKleSpbbQaOclpgdfBG4XVIxrsFSdBRmVGeRut+Lw641tjDSOmuBMrIODAfhqw5qyiS+tuDf7x5Xbg1bjZYmuQV0KmClKLpxoRDThwJLRO1FkIwbt+G6I9mHmYttppjq3ryj7x0MHtXgcrCK44Iqi3jVzN8B9FkF7+YhodfZvftnzHvXXwUxe1imh+UULYGqXyiQUUT0g9ecHz9dS8P/wDP0+DYygIAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>daily</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT IN16453d9083d19310b4397f29feaad374,f2ef2dd083919310b4397f29feaad34b"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">fb9f6d1883919310b4397f29feaad3e2</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>01f0fafd-31ab-4557-a257-e21442d6df15</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:52:49</sys_created_on>
+        <sys_id>16453d9083d19310b4397f29feaad374</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-18 16:00:03</sys_updated_on>
+        <ui_id>184f5c84-84aa-45ac-92f8-25949fad2cdb</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=16453d9083d19310b4397f29feaad374"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">fb9f6d1883919310b4397f29feaad3e2</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:29:23</sys_created_on>
+        <sys_id>f2ef2dd083919310b4397f29feaad34b</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2026-12-18 16:00:03</sys_updated_on>
+        <ui_id>b84dbad6-0e10-49d4-8ced-0ab111a7ed21</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX227bMAz9lcDPQWDn1svb0KDDgF6AtuhL1wm0LCdCFduT5Fwa5N9HWbJjJG6XYCnQYm8RSVGH5Dmy8rTyeOSde6dx3/chGJye+H6v5/vDYY9CEIa9IQ39sB96bS+BKcNIDaFguJyByM16Qbrd7qB/5pMxA0kosT8wIuIqE7B8dIHfrZVOuIgkS7zzp+e2l4HEtJpJ73y15doXl4CQCQx9cMC2cOplVi1J4bO2q/q21o11pDIyUPy2xxaaJRFDDDEIxdreFJIIdCqXlUUyiG4TsTFMeKIxo2eCF4q/4rmnvomLGVZFmfVVS+IaZM3xCDTca5lTnUsXSicpp0zZfkQshlzoi7rNBtxmmqeJ3WLLtrtTkU+TG9sOr0pQzgMtuUIQLDOFGuSujPh+ks7vSpSXPCl64pwipSCqFWgteZhrg2flMcGmmIhMIct4MiaZTGe82IxYpp2xwEUnFukcD1V8nHSAGuAd7Ct0LtE+KsyPILmp4hrTMEOZmAtkCLEjVGkui1bOCBW5KhwSEmVzeeu2p5bqQoBSm8qx5eR3bnDbPriKiW2a2UIlz/Q3TDFjrrh1ey9pDPwN5WiaRNygUDV9KA2a/cxxL45b5Sz6FeWMhEBfCiNdrUbAxZIEHZknBKOlJtgQRjSfsvV6V0f/nvCYEizqLyV4UW9AU1OcGHdsV00JnBiDo4kR6/hKcsTDP58aD9eXbcFfREZP3iXZYMMnlSKfbS9rKtuVycE83wNCyfNbw8xWuHwLlaN5zJmImr45l8ax9c3p/p/fnE9JcgQUETs9ngieFA8IBPpR7Pffv2LPtnhW0Kv2hTE2UHRXA9DSaev1YCXsAadUwj2e3XqweBoglvd9QZntu740OgH0jiaAXvc4AlhVZVaNbOh5+WY00yzjX008bMcjBWsbgnWTwA46Mzj0zO56V8C9gxRcJ5v1jN7g3JEfl28osv2RV8AEt7rziNUvmfNozPTm9DIqSvUcxEuT3zGOlIMqyvuAh2r/XdkOg41EUSlEMoXDq79UA3we7d4hQduaD7tC9sBStuMaFq27CkwjQneNoNLZuJhN/R75UVkdyftHfDB+2i9pOaxGDZYz+xL/744nhOc/etKuRc4QAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=f2ef2dd083919310b4397f29feaad34b"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT IN6d90b99883919310b4397f29feaad32b"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">6f22825883159310b4397f29feaad3fa</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">fb9f6d1883919310b4397f29feaad3e2</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 15:32:18</sys_created_on>
+        <sys_id>6d90b99883919310b4397f29feaad32b</sys_id>
+        <sys_mod_count>9</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:48</sys_updated_on>
+        <ui_id>01f0fafd-31ab-4557-a257-e21442d6df15</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51STW/bMAz9LzonhuUEWZJbgaFAD2uBruhlKAxaohNhsqTpI6ln+L+Pip206HEnm4/k43siB2ZTdCmGF3sXgjoYtv/1tmDKZIz+B2agQ7ZnKmIX2IKdQKccD0OzXcsG5GZZIi+X651cL7cC5bKEhnMO31BWvHhGYb0M40itUgWnoX/9fwZxVFp6nEU68KQtomf74Usq9g5rDQ1qGjQzUL+SFPKdbHe83IlVtVlVZVlt17zZrBpeyRWg3FDdtfNhNv3lDTI7hf7GS5+soioXDN8jGok0qAUdcME6MBKi9T3bR58I8Ajyyej+VnFUJhIdy7XvQf0lbl6WubBFciRwSt7Cen7ICRZHqwQ+uaismZAIjZ57hNWpM4+T/LwCbCHpeF0BISkQH7qsOauYJbU/j/b8fB14r8zF35zUVoC+RRCjV02KGPIaUGNHRHUHzilzqJ23J3VpJi1dcdAUFK22Zxqaz60AkYUX9ERQ3BP+/QK/glfZxQ+ioebx4r7+k/LcycesuJ5MU0EQXrl4R3QnnMWNb/leJ6YwHYZEoQINfMnYw/XKc6KnJSvxGTpb/ztL/cDGf3hOfR0vAwAA</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT INb7c10a1883159310b4397f29feaad309,f7c10a1883159310b4397f29feaad30a"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>fb9f6d1883919310b4397f29feaad3e2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{01f0fafd-31ab-4557-a257-e21442d6df15.item.due_back}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:47:33</sys_created_on>
+        <sys_id>b7c10a1883159310b4397f29feaad309</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:47:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>60d5f787-227a-435f-a342-3424998e3eae</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>fb9f6d1883919310b4397f29feaad3e2</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{01f0fafd-31ab-4557-a257-e21442d6df15.item.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:47:33</sys_created_on>
+        <sys_id>f7c10a1883159310b4397f29feaad30a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:47:33</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>15b0ad56-0def-4ded-ab7a-72840772a49a</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_fb9f6d1883919310b4397f29feaad3e2"/>
+    <sys_hub_flow_snapshot action="INSERT_OR_UPDATE">
+        <access>public</access>
+        <acls/>
+        <active>true</active>
+        <allow_high_security_roles>false</allow_high_security_roles>
+        <annotation/>
+        <attributes>browserActivatedIn=chrome,integrationActivatedIn=standalone,labelCacheCleanUpExecuted=true,viewActivatedIn=naturalLanguage</attributes>
+        <authored_on_release_version>29000</authored_on_release_version>
+        <callable_by_client_api>false</callable_by_client_api>
+        <category/>
+        <copied_from/>
+        <copied_from_name/>
+        <description>reminder that a gear is overdue.</description>
+        <flow_priority>MEDIUM</flow_priority>
+        <internal_name>overdue_gear_reminder</internal_name>
+        <label_cache>[{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.due_back","label":"2 - For Each➛Gear Record➛Due back","reference":"","reference_display":"Due back","type":"glide_date","base_type":"glide_date","parent_table_name":"x_2225490_gear_c_0_gear","column_name":"due_back","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":[null]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.name","label":"2 - For Each➛Gear Record➛Name","reference":"","reference_display":"Name","type":"string","base_type":"string","parent_table_name":"x_2225490_gear_c_0_gear","column_name":"name","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":[null]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item.assigned_to.email","label":"2 - For Each➛Gear Record➛Assigned to➛Email","reference":"","reference_display":"Email","type":"email","base_type":"email","parent_table_name":"sys_user","column_name":"email","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":["ah_to"]}},{"name":"01f0fafd-31ab-4557-a257-e21442d6df15.item","label":"2 - For Each➛Gear Record","reference":"x_2225490_gear_c_0_gear","reference_display":"Gear","type":"reference","base_type":"reference","usedInstances":{"184f5c84-84aa-45ac-92f8-25949fad2cdb":["record"]},"attributes":{"pills_draggable_inside_block":"true","pills_draggable_outside_block":"false"}},{"name":"b84dbad6-0e10-49d4-8ced-0ab111a7ed21.Records","label":"1 - Look Up Records➛Gear Records","reference":"x_2225490_gear_c_0_gear","reference_display":"Gear","type":"records","base_type":"records","usedInstances":{"01f0fafd-31ab-4557-a257-e21442d6df15":["items"]},"attributes":{"element_mapping_provider":"com.glide.flow_design.action.data.FlowDesignVariableMapper"}},{"name":"Daily_1.run_start_date_time","label":"Trigger - Run Daily ➛Run Start Date/Time","type":"glide_date_time","base_type":"glide_date_time","usedInstances":{"b84dbad6-0e10-49d4-8ced-0ab111a7ed21":[null]},"attributes":{"test_input_hidden":"true"}}]</label_cache>
+        <master>true</master>
+        <name>Overdue gear reminder</name>
+        <natlang/>
+        <outputs/>
+        <parent_flow display_value="Overdue gear reminder">fb9f6d1883919310b4397f29feaad3e2</parent_flow>
+        <remote_trigger_id/>
+        <run_as>system</run_as>
+        <run_with_roles/>
+        <sc_callable>false</sc_callable>
+        <status>published</status>
+        <sys_class_name>sys_hub_flow_snapshot</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>0273cad883159310b4397f29feaad336</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package/>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:48</sys_updated_on>
+        <type>flow</type>
+        <version>2</version>
+    </sys_hub_flow_snapshot>
+    <sys_translated_text action="delete_multiple" query="documentkey=0273cad883159310b4397f29feaad336"/>
+    <sys_variable_value action="delete_multiple" query="document_key=0273cad883159310b4397f29feaad336"/>
+    <sys_hub_flow_stage action="delete_multiple" query="flow=0273cad883159310b4397f29feaad336"/>
+    <sys_flow_cat_variable_model action="delete_multiple" query="id=0273cad883159310b4397f29feaad336^sys_idNOT IN4e73cad883159310b4397f29feaad336"/>
+    <sys_flow_cat_variable_model action="INSERT_OR_UPDATE">
+        <id>0273cad883159310b4397f29feaad336</id>
+        <name>Overdue gear reminder</name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:48</sys_created_on>
+        <sys_id>4e73cad883159310b4397f29feaad336</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:48</sys_updated_on>
+    </sys_flow_cat_variable_model>
+    <sys_flow_cat_variable action="delete_multiple" query="flow_catalog_model=4e73cad883159310b4397f29feaad336"/>
+    <sys_hub_flow_input action="delete_multiple" query="model=0273cad883159310b4397f29feaad336"/>
+    <sys_hub_flow_output action="delete_multiple" query="model=0273cad883159310b4397f29feaad336"/>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0273cad883159310b4397f29feaad336"/>
+    <sys_hub_trigger_instance_v2 action="delete_multiple" query="flow=0273cad883159310b4397f29feaad336^sys_idNOT IN1e73cad883159310b4397f29feaad347"/>
+    <sys_hub_trigger_instance_v2 action="INSERT_OR_UPDATE">
+        <comment/>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">0273cad883159310b4397f29feaad336</flow>
+        <generation_source/>
+        <name>Daily</name>
+        <published_version/>
+        <remote_sys_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>1e73cad883159310b4397f29feaad347</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <trigger_definition display_value="Daily">89142dc0c32222002841b63b12d3ae8a</trigger_definition>
+        <trigger_inputs>H4sIAAAAAAAA/21STWvcMBD9K0XnjZF3kzb1rRAWemgDyZJLCGYsjXcFo4/K8iZuyH/vyFaWfFToMm80b9576P5ZEHRIohE7Y1GshHEJowPaTQEZ3ZPR2KalZ8FpSD5OoklxxJXoo7c7tIEg8eMeaGDQR41RNLWUK3EEGvF2Gn5q5mIGBzazFr65y2X9/Zs8kzXfL/KykZIvd9XBkI7oRHP/sBIBIs+mzPz8oWUy+Qb0OWol1WbNR8r15Xndfd109VpvAPGCCT84fa8l/cfvWyf4lNBp1Cebn8KICPra0XR6ceAsF9sWngbzFwtVxB5ZvMKleSpbbQaOclpgdfBG4XVIxrsFSdBRmVGeRut+Lw641tjDSOmuBMrIODAfhqw5qyiS+tuDf7x5Xbg1bjZYmuQV0KmClKLpxoRDThwJLRO1FkIwbt+G6I9mHmYttppjq3ryj7x0MHtXgcrCK44Iqi3jVzN8B9FkF7+YhodfZvftnzHvXXwUxe1imh+UULYGqXyiQUUT0g9ecHz9dS8P/wDP0+DYygIAAA==</trigger_inputs>
+        <trigger_outputs/>
+        <trigger_type>daily</trigger_type>
+        <updation_source/>
+    </sys_hub_trigger_instance_v2>
+    <sys_hub_action_instance_v2 action="delete_multiple" query="flow=0273cad883159310b4397f29feaad336^sys_idNOT IN0273cad883159310b4397f29feaad344,1a73cad883159310b4397f29feaad346"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Look Up Records">43400a1587003300663ca1bb36cb0b4b</action_type>
+        <action_type_parent display_value="Look Up Records">d1c56ec50b30030085c083eb37673a50</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>43400a1587003300663ca1bb36cb0b4b</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">0273cad883159310b4397f29feaad336</flow>
+        <generation_source/>
+        <order>1</order>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>0273cad883159310b4397f29feaad344</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <ui_id>b84dbad6-0e10-49d4-8ced-0ab111a7ed21</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/+VX227bMAz9lcDPQWDn1svb0KDDgF6AtuhL1wm0LCdCFduT5Fwa5N9HWbJjJG6XYCnQYm8RSVGH5Dmy8rTyeOSde6dx3/chGJye+H6v5/vDYY9CEIa9IQ39sB96bS+BKcNIDaFguJyByM16Qbrd7qB/5pMxA0kosT8wIuIqE7B8dIHfrZVOuIgkS7zzp+e2l4HEtJpJ73y15doXl4CQCQx9cMC2cOplVi1J4bO2q/q21o11pDIyUPy2xxaaJRFDDDEIxdreFJIIdCqXlUUyiG4TsTFMeKIxo2eCF4q/4rmnvomLGVZFmfVVS+IaZM3xCDTca5lTnUsXSicpp0zZfkQshlzoi7rNBtxmmqeJ3WLLtrtTkU+TG9sOr0pQzgMtuUIQLDOFGuSujPh+ks7vSpSXPCl64pwipSCqFWgteZhrg2flMcGmmIhMIct4MiaZTGe82IxYpp2xwEUnFukcD1V8nHSAGuAd7Ct0LtE+KsyPILmp4hrTMEOZmAtkCLEjVGkui1bOCBW5KhwSEmVzeeu2p5bqQoBSm8qx5eR3bnDbPriKiW2a2UIlz/Q3TDFjrrh1ey9pDPwN5WiaRNygUDV9KA2a/cxxL45b5Sz6FeWMhEBfCiNdrUbAxZIEHZknBKOlJtgQRjSfsvV6V0f/nvCYEizqLyV4UW9AU1OcGHdsV00JnBiDo4kR6/hKcsTDP58aD9eXbcFfREZP3iXZYMMnlSKfbS9rKtuVycE83wNCyfNbw8xWuHwLlaN5zJmImr45l8ax9c3p/p/fnE9JcgQUETs9ngieFA8IBPpR7Pffv2LPtnhW0Kv2hTE2UHRXA9DSaev1YCXsAadUwj2e3XqweBoglvd9QZntu740OgH0jiaAXvc4AlhVZVaNbOh5+WY00yzjX008bMcjBWsbgnWTwA46Mzj0zO56V8C9gxRcJ5v1jN7g3JEfl28osv2RV8AEt7rziNUvmfNozPTm9DIqSvUcxEuT3zGOlIMqyvuAh2r/XdkOg41EUSlEMoXDq79UA3we7d4hQduaD7tC9sBStuMaFq27CkwjQneNoNLZuJhN/R75UVkdyftHfDB+2i9pOaxGDZYz+xL/744nhOc/etKuRc4QAAA=</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=0273cad883159310b4397f29feaad344"/>
+    <sys_hub_action_instance_v2 action="INSERT_OR_UPDATE">
+        <action_type display_value="Send Email">c1806bf4a70323008299b39f087901cb</action_type>
+        <action_type_parent display_value="Send Email">98c181d20b100300d97d8bf637673ab5</action_type_parent>
+        <attributes/>
+        <comment/>
+        <compiled_snapshot>c1806bf4a70323008299b39f087901cb</compiled_snapshot>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">0273cad883159310b4397f29feaad336</flow>
+        <generation_source/>
+        <order>3</order>
+        <parent_ui_id>01f0fafd-31ab-4557-a257-e21442d6df15</parent_ui_id>
+        <sys_class_name>sys_hub_action_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>1a73cad883159310b4397f29feaad346</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <ui_id>184f5c84-84aa-45ac-92f8-25949fad2cdb</ui_id>
+        <updation_source/>
+        <values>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</values>
+    </sys_hub_action_instance_v2>
+    <sys_hub_alias_mapping action="delete_multiple" query="source_id=1a73cad883159310b4397f29feaad346"/>
+    <sys_hub_sub_flow_instance_v2 action="delete_multiple" query="flow=0273cad883159310b4397f29feaad336"/>
+    <sys_hub_flow_logic_instance_v2 action="delete_multiple" query="flow=0273cad883159310b4397f29feaad336^sys_idNOT IN0a73cad883159310b4397f29feaad341"/>
+    <sys_hub_flow_logic_instance_v2 action="INSERT_OR_UPDATE">
+        <attributes/>
+        <block display_value="">6f22825883159310b4397f29feaad3fa</block>
+        <comment/>
+        <connected_to/>
+        <decision_table/>
+        <display_text/>
+        <flow display_value="Overdue gear reminder">0273cad883159310b4397f29feaad336</flow>
+        <flow_variables_assigned/>
+        <generation_source/>
+        <logic_definition display_value="For Each">098e1dc5c3e232002841b63b12d3ae33</logic_definition>
+        <order>2</order>
+        <outputs_assigned/>
+        <parent_ui_id/>
+        <sys_class_name>sys_hub_flow_logic_instance_v2</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:48</sys_created_on>
+        <sys_id>0a73cad883159310b4397f29feaad341</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:48</sys_updated_on>
+        <ui_id>01f0fafd-31ab-4557-a257-e21442d6df15</ui_id>
+        <updation_source/>
+        <values>H4sIAAAAAAAA/51TXW+jMBD8L34mCEiUS/JWtapUqb1KadWXU4UWe0msMzbnj6Qc4r/fOhBa9fGeYMe7szOD6ZkJvg3evZob5+RBs92v94RJHTF675mGBtmOSY+NYwk7gQqx7vtqsxIViPUiwzxbrLZitdhwFIsMqjzP4QeKIk/3yI0VbhhoVEjXKuje/p+BH6USFieRLVjS5tGyXf/tSApakG9Fvc2zLV8W62WRZcVmlVfrZZUXYgko1kSooEJFrQ+Tu29mfdfG0o4SJuBxmtnPKD2iiCJLGH541AJpfQ3KYcIa0AK8sR3beRsIsAjiWatu7jhK7YmOxd4PJ//SxjzLYmONZIjjeDiX5ZTjCNd34OGFqLkPdmrlRyM5ujEKgTUE5W+/YmPDc+ul0eOIh0pdp40Kjf45JsFmgutnIyQ4EoFtNBqlTz7ql6M5768q76W+hDIdKsNBzRV4b2UVfNTTM1TYEFHZQNtKfShba07yMkxamvSgqEhrZc60NF7RFHgUnlKukN4TfneB38DK6OKJaGh4SJjr3K0C5z69UIjlnxCVjM4mD+UYQxzhVrb+hhaccJI7vMdbP3LPmXLpSMJrxB6u/0o86OgGSf4VOhv7O4r/xIZ/KtNJanUDAAA=</values>
+        <workflow_reference/>
+    </sys_hub_flow_logic_instance_v2>
+    <sys_hub_pill_compound action="delete_multiple" query="attached_to=0273cad883159310b4397f29feaad336^sys_idNOT IN9273cad883159310b4397f29feaad348,de73cad883159310b4397f29feaad347"/>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0273cad883159310b4397f29feaad336</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{01f0fafd-31ab-4557-a257-e21442d6df15.item.name}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>9273cad883159310b4397f29feaad348</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>15b0ad56-0def-4ded-ab7a-72840772a49a</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_pill_compound action="INSERT_OR_UPDATE">
+        <attached_to>0273cad883159310b4397f29feaad336</attached_to>
+        <extra_info/>
+        <order>0</order>
+        <prescription>{{01f0fafd-31ab-4557-a257-e21442d6df15.item.due_back}}</prescription>
+        <source_ui_id/>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_id>de73cad883159310b4397f29feaad347</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <transform_compositions>[]</transform_compositions>
+        <transform_definition_id/>
+        <ui_id>60d5f787-227a-435f-a342-3424998e3eae</ui_id>
+    </sys_hub_pill_compound>
+    <sys_hub_flow_variable action="delete_multiple" query="model=0273cad883159310b4397f29feaad336"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_variable_0273cad883159310b4397f29feaad336"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_input_0273cad883159310b4397f29feaad336"/>
+    <sys_choice action="delete_multiple" query="name=var__m_sys_hub_flow_output_0273cad883159310b4397f29feaad336"/>
+    <sys_hub_flow action="UPDATE">
+        <sys_id>fb9f6d1883919310b4397f29feaad3e2</sys_id>
+        <latest_snapshot>0273cad883159310b4397f29feaad336</latest_snapshot>
+        <compiler_build>glide-australia-02-11-2026__patch7-09-17-2026_10-06-2026_0905.zip</compiler_build>
+        <version_record/>
+    </sys_hub_flow>
+    <sys_flow_trigger_plan action="delete_multiple" query="plan_id=fb9f6d1883919310b4397f29feaad3e2^sys_idNOT INd673cad883159310b4397f29feaad375"/>
+    <sys_flow_trigger_plan action="INSERT_OR_UPDATE">
+        <binding_strategy>com.snc.process_flow.engine.binding.RunAlways</binding_strategy>
+        <plan>{"@class":"com.snc.process_flow.engine.serialization.plan_data.ChunkingPlanData","chunk_data":{"table":"sys_flow_trigger_plan","id":"d673cad883159310b4397f29feaad375","name":"plan","plan_signature":null},"plan_data":"CHUNKING_PLAN"}</plan>
+        <plan_id>fb9f6d1883919310b4397f29feaad3e2</plan_id>
+        <snapshot>b580876083191710b4397f29feaad3a3</snapshot>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 16:54:49</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>d673cad883159310b4397f29feaad375</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_overrides/>
+        <sys_scope/>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 16:54:49</sys_updated_on>
+        <trigger display_value="">da73cad883159310b4397f29feaad371</trigger>
+    </sys_flow_trigger_plan>
+    <sys_flow_subflow_plan action="delete_multiple" query="plan_id=fb9f6d1883919310b4397f29feaad3e2"/>
+</record_update>

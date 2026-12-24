@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+    var c = this;
+
+    c.goTo = function(id) {
+        var panel = document.getElementById(id);
+        if (panel) {
+            panel.scrollIntoView({
+                behavior: 'smooth'
+            });
+            panel.focus({
+                preventScroll: true
+            });
+        }
+    };
+
+    c.pill = function(state) {
+        if (state == 'Approved' || state == 'Fulfilled') return 'gc-pill-ok';
+        if (state == 'New' || state == 'Pending approval') return 'gc-pill-wait';
+        return '';
+    };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.gc {&#13;
+  max-width: 1100px;&#13;
+  margin: 0 auto;&#13;
+  padding: 24px 16px 48px;&#13;
+  color: #23272A;&#13;
+  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;&#13;
+  font-size: 16px;&#13;
+}&#13;
+.gc h1, .gc h2, .gc strong { font-weight: 700; }&#13;
+.gc a:focus-visible { outline: 3px solid #23272A; outline-offset: 3px; }&#13;
+&#13;
+.gc-hero {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  flex-wrap: wrap;&#13;
+  gap: 24px;&#13;
+  padding: 32px;&#13;
+  border-radius: 20px;&#13;
+  background: #4B5320;&#13;
+  color: #F3F0E6;&#13;
+}&#13;
+.gc-icon {&#13;
+  width: 112px;&#13;
+  height: 112px;&#13;
+  flex: none;&#13;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='44' fill='%234B5320'/%3E%3Cpolygon points='87.40,45.44 89.05,30.86 110.95,30.86 112.60,45.44 115.59,46.21 118.54,47.16 121.43,48.26 124.26,49.53 127.01,50.94 129.68,52.51 141.14,43.37 156.63,58.86 147.49,70.32 149.06,72.99 150.47,75.74 151.74,78.57 152.84,81.46 153.79,84.41 154.56,87.40 169.14,89.05 169.14,110.95 154.56,112.60 153.79,115.59 152.84,118.54 151.74,121.43 150.47,124.26 149.06,127.01 147.49,129.68 156.63,141.14 141.14,156.63 129.68,147.49 127.01,149.06 124.26,150.47 121.43,151.74 118.54,152.84 115.59,153.79 112.60,154.56 110.95,169.14 89.05,169.14 87.40,154.56 84.41,153.79 81.46,152.84 78.57,151.74 75.74,150.47 72.99,149.06 70.32,147.49 58.86,156.63 43.37,141.14 52.51,129.68 50.94,127.01 49.53,124.26 48.26,121.43 47.16,118.54 46.21,115.59 45.44,112.60 30.86,110.95 30.86,89.05 45.44,87.40 46.21,84.41 47.16,81.46 48.26,78.57 49.53,75.74 50.94,72.99 52.51,70.32 43.37,58.86 58.86,43.37 70.32,52.51 72.99,50.94 75.74,49.53 78.57,48.26 81.46,47.16 84.41,46.21' fill='%23CDBE91'/%3E%3Ccircle cx='100' cy='100' r='31' fill='%23E8590C'/%3E%3Cpolyline points='85,101 96,112 116,88' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;&#13;
+}&#13;
+.gc-hero-text { flex: 1 1 320px; }&#13;
+.gc-hero h1 { margin: 0 0 4px; font-size: 42px; color: #F3F0E6; }&#13;
+.gc-hero p { margin: 0; }&#13;
+.gc-hero .gc-tagline { margin-bottom: 12px; font-weight: 700; color: #CDBE91; }&#13;
+.gc a.gc-btn {&#13;
+  padding: 14px 28px;&#13;
+  border-radius: 12px;&#13;
+  background: #E8590C;&#13;
+  color: #FFFFFF;&#13;
+  font-size: 19px;&#13;
+  font-weight: 700;&#13;
+  text-decoration: none;&#13;
+}&#13;
+.gc a.gc-btn:hover { background: #C94A06; }&#13;
+&#13;
+.gc-tiles {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));&#13;
+  gap: 16px;&#13;
+  margin: 20px 0;&#13;
+}&#13;
+.gc a.gc-tile {&#13;
+  display: block;&#13;
+  padding: 20px;&#13;
+  border-radius: 16px;&#13;
+  background: #CDBE91;&#13;
+  color: #23272A;&#13;
+  text-decoration: none;&#13;
+}&#13;
+.gc a.gc-tile:hover { background: #C0AF7C; }&#13;
+.gc-tile .fa { display: block; margin-bottom: 10px; font-size: 28px; color: #4B5320; }&#13;
+.gc-tile strong { display: block; font-size: 18px; }&#13;
+.gc-tile span { font-size: 14px; }&#13;
+.gc-tile .gc-late {&#13;
+  display: inline-block;&#13;
+  padding: 1px 10px;&#13;
+  border-radius: 999px;&#13;
+  background: #C62828;&#13;
+  color: #FFFFFF;&#13;
+  font-weight: 700;&#13;
+}&#13;
+&#13;
+.gc-panels {&#13;
+  display: grid;&#13;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));&#13;
+  gap: 16px;&#13;
+  align-items: start;&#13;
+}&#13;
+.gc-panel {&#13;
+  padding: 24px;&#13;
+  border: 1px solid #DDD6C1;&#13;
+  border-radius: 16px;&#13;
+  background: #FFFFFF;&#13;
+}&#13;
+.gc-panel:focus { outline: none; }&#13;
+.gc-panel h2 { margin: 0 0 8px; font-size: 22px; color: #4B5320; }&#13;
+.gc-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  gap: 12px;&#13;
+  padding: 12px 0;&#13;
+  border-top: 1px solid #EAE5D6;&#13;
+}&#13;
+.gc-sub { display: block; font-size: 14px; color: #5A5F55; }&#13;
+.gc-empty { margin: 8px 0 0; color: #5A5F55; }&#13;
+.gc-pill {&#13;
+  flex: none;&#13;
+  padding: 4px 12px;&#13;
+  border-radius: 999px;&#13;
+  background: #EAE5D6;&#13;
+  color: #23272A;&#13;
+  font-size: 13px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+.gc-pill-ok { background: #4B5320; color: #FFFFFF; }&#13;
+.gc-pill-wait { background: #CDBE91; color: #23272A; }&#13;
+.gc-pill-late { background: #C62828; color: #FFFFFF; }&#13;
+/* Tablet and phone sizes */&#13;
+.gc-tiles { grid-template-columns: repeat(4, 1fr); }&#13;
+@media (max-width: 991px) {&#13;
+  .gc-tiles { grid-template-columns: repeat(2, 1fr); }&#13;
+}&#13;
+@media (max-width: 600px) {&#13;
+  .gc { padding: 12px 0 32px; }&#13;
+  .gc-hero { gap: 16px; padding: 20px; }&#13;
+  .gc-icon { width: 72px; height: 72px; margin: -8px; }&#13;
+  .gc-hero-text { flex: 1 1 100%; }&#13;
+  .gc-hero h1 { font-size: 32px; }&#13;
+  .gc a.gc-btn { flex: 1 1 100%; text-align: center; }&#13;
+  .gc-tiles { gap: 12px; margin: 12px 0; }&#13;
+  .gc a.gc-tile { padding: 14px; }&#13;
+  .gc-tile strong { font-size: 16px; }&#13;
+  .gc-panels { grid-template-columns: 1fr; gap: 12px; }&#13;
+  .gc-panel { padding: 18px; }&#13;
+}&#13;
+/* Needs my approval */&#13;
+.gc-approve { margin-top: 20px; border: 2px solid #E8590C; }&#13;
+.gc-approve-top {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  gap: 12px;&#13;
+  margin-bottom: 12px;&#13;
+}&#13;
+.gc-approve-top h2 { margin: 0; }&#13;
+.gc .gc-approve-top a.gc-btn { flex: none; padding: 10px 24px; }&#13;
+/* Gear desk */&#13;
+.gc-desk { margin-top: 20px; }&#13;
+.gc-desk .gc-approve-top { margin-bottom: 0; }</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>gear_check_home</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Gear Check Home</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  var REQUEST = 'x_2225490_gear_c_0_gear_request';
+  var GEAR = 'x_2225490_gear_c_0_gear';
+  var me = gs.getUserID();
+  var today = new GlideDate().getValue();
+
+  data.name = gs.getUserDisplayName();
+  data.requests = [];
+  data.gear = [];
+  data.openCount = 0;
+  data.overdueCount = 0;
+  data.requestUrl = '';
+  data.articleUrl = '?id=kb_article_view&sysparm_article=KB0010012';
+
+  // Link to the Request Gear form
+  var form = new GlideRecord('sc_cat_item_producer');
+  form.addQuery('name', 'Request Gear');
+  form.addQuery('active', true);
+  form.setLimit(1);
+  form.query();
+  if (form.next()) {
+    data.requestUrl = '?id=sc_cat_item&sys_id=' + form.getUniqueValue();
+  }
+
+  // My requests, newest first. GlideRecordSecure respects the access rules.
+  var req = new GlideRecordSecure(REQUEST);
+  req.addQuery('requester', me);
+  req.orderByDesc('sys_created_on');
+  req.query();
+  while (req.next()) {
+    var state = req.getDisplayValue('state');
+    if (state == 'New' || state == 'Pending approval' || state == 'Approved') {
+      data.openCount++;
+    }
+    if (data.requests.length < 5) {
+      data.requests.push({
+        id: req.getUniqueValue(),
+        number: req.getDisplayValue('number'),
+        category: req.getDisplayValue('category'),
+        cost: req.getDisplayValue('estimated_cost'),
+        state: state
+      });
+    }
+  }
+
+  // Gear assigned to me, soonest due date first
+  var gear = new GlideRecordSecure(GEAR);
+  gear.addQuery('assigned_to', me);
+  gear.orderBy('due_back');
+  gear.query();
+  while (gear.next()) {
+    var due = gear.getValue('due_back') || '';
+    var overdue = due !== '' && due < today;
+    if (overdue) {
+      data.overdueCount++;
+    }
+    data.gear.push({
+      id: gear.getUniqueValue(),
+      name: gear.getDisplayValue('name'),
+      tag: gear.getDisplayValue('tag'),
+      due: gear.getDisplayValue('due_back') || 'not set',
+      overdue: overdue
+    });
+  }
+
+  // Requests waiting for my approval, oldest first
+  data.approvals = [];
+  var wait = new GlideRecordSecure(REQUEST);
+  wait.addQuery('approver', me);
+  wait.orderBy('sys_created_on');
+  wait.query();
+  while (wait.next()) {
+    if (wait.getDisplayValue('state') == 'Pending approval') {
+      data.approvals.push({
+        id: wait.getUniqueValue(),
+        number: wait.getDisplayValue('number'),
+        requester: wait.getDisplayValue('requester'),
+        category: wait.getDisplayValue('category'),
+        reason: wait.getDisplayValue('reason'),
+        cost: wait.getDisplayValue('estimated_cost')
+      });
+    }
+  }
+
+  // Gear desk: only for people with the manager role
+  if (gs.hasRole('x_2225490_gear_c_0.manager')) {
+    data.desk = { ready: 0, overdue: 0, url: '' };
+    var desk = new GlideRecordSecure(REQUEST);
+    desk.query();
+    while (desk.next()) {
+      if (desk.getDisplayValue('state') == 'Approved') {
+        data.desk.ready++;
+      }
+    }
+    var late = new GlideRecordSecure(GEAR);
+    late.addQuery('due_back', '<', today);
+    late.query();
+    while (late.next()) {
+      if (late.getDisplayValue('state') == 'Issued') {
+        data.desk.overdue++;
+      }
+    }
+    data.desk.url = '?id=gear_desk';
+  }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 16:40:12</sys_created_on>
+        <sys_id>72dfb9ea83519350b4397f29feaad3a6</sys_id>
+        <sys_mod_count>5</sys_mod_count>
+        <sys_name>Gear Check Home</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sp_widget_72dfb9ea83519350b4397f29feaad3a6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 19:25:15</sys_updated_on>
+        <template><![CDATA[<div class="gc">
+  <section class="gc-hero">
+    <div class="gc-icon" aria-hidden="true"></div>
+    <div class="gc-hero-text">
+      <h1>Gear Check</h1>
+      <p class="gc-tagline">Easy to request. Simple to manage. Always in sight.</p>
+      <p>Welcome, {{::data.name}}. What do you need today?</p>
+    </div>
+    <a class="gc-btn" ng-if="data.requestUrl" ng-href="{{data.requestUrl}}">Request gear</a>
+  </section>
+   <section class="gc-panel gc-approve" ng-if="data.approvals.length">
+    <div class="gc-approve-top">
+      <h2>Needs my approval ({{data.approvals.length}})</h2>
+      <a class="gc-btn" href="?id=approvals">Review</a>
+    </div>
+    <div class="gc-row" ng-repeat="a in data.approvals track by a.id">
+      <div>
+        <strong>{{a.requester}}: {{a.category}}</strong>
+        <span class="gc-sub">{{a.number}} &middot; {{a.reason}}</span>
+      </div>
+      <strong>{{a.cost}}</strong>
+    </div>
+  </section>
+    <section class="gc-panel gc-desk" ng-if="data.desk">
+    <div class="gc-approve-top">
+      <div>
+        <h2>Gear desk</h2>
+        <span class="gc-sub">{{data.desk.ready}} ready to issue &middot; {{data.desk.overdue}} overdue</span>
+      </div>
+      <a class="gc-btn" ng-href="{{data.desk.url}}" target="_self">Open</a>
+    </div>
+  </section>
+  <nav class="gc-tiles" aria-label="Gear Check shortcuts">
+    <a class="gc-tile" ng-href="{{data.requestUrl}}">
+      <i class="fa fa-plus-circle" aria-hidden="true"></i>
+      <strong>Request gear</strong>
+      <span>Laptops, headsets, badges and more</span>
+    </a>
+    <a class="gc-tile" href="" ng-click="c.goTo('gc-requests')">
+      <i class="fa fa-list-alt" aria-hidden="true"></i>
+      <strong>My requests</strong>
+      <span>{{data.openCount}} open</span>
+    </a>
+    <a class="gc-tile" href="" ng-click="c.goTo('gc-gear')">
+      <i class="fa fa-laptop" aria-hidden="true"></i>
+      <strong>My gear</strong>
+      <span ng-if="!data.overdueCount">{{data.gear.length}} checked out</span>
+      <span ng-if="data.overdueCount" class="gc-late">{{data.overdueCount}} overdue</span>
+    </a>
+    <a class="gc-tile" ng-href="{{data.articleUrl}}">
+      <i class="fa fa-book" aria-hidden="true"></i>
+      <strong>How it works</strong>
+      <span>Request and return, step by step</span>
+    </a>
+  </nav>
+
+  <div class="gc-panels">
+    <section class="gc-panel" id="gc-requests" tabindex="-1">
+      <h2>My requests</h2>
+      <p class="gc-empty" ng-if="!data.requests.length">No requests yet. Click Request gear to start one.</p>
+      <div class="gc-row" ng-repeat="r in data.requests track by r.id">
+        <div>
+          <strong>{{r.category}}</strong>
+          <span class="gc-sub">{{r.number}} &middot; {{r.cost}}</span>
+        </div>
+        <span class="gc-pill" ng-class="c.pill(r.state)">{{r.state}}</span>
+      </div>
+    </section>
+
+    <section class="gc-panel" id="gc-gear" tabindex="-1">
+      <h2>My gear</h2>
+      <p class="gc-empty" ng-if="!data.gear.length">Nothing is checked out to you right now.</p>
+      <div class="gc-row" ng-repeat="g in data.gear track by g.id">
+        <div>
+          <strong>{{g.name}}</strong>
+          <span class="gc-sub">{{g.tag}} &middot; Due back {{g.due}}</span>
+        </div>
+        <span class="gc-pill" ng-class="g.overdue ? 'gc-pill-late' : 'gc-pill-ok'">{{g.overdue ? 'Overdue' : 'Issued'}}</span>
+      </div>
+    </section>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

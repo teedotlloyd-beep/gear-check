@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="question_choice">
+    <question_choice action="INSERT_OR_UPDATE">
+        <inactive>false</inactive>
+        <order>300</order>
+        <published_ref/>
+        <question display_value="Category">2eba3d0883951310b4397f29feaad324</question>
+        <sys_class_name>question_choice</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 21:44:55</sys_created_on>
+        <sys_id>d92c35c883951310b4397f29feaad30b</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Badge</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>question_choice_d92c35c883951310b4397f29feaad30b</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 21:44:55</sys_updated_on>
+        <text>Badge</text>
+        <value>badge</value>
+    </question_choice>
+    <fx_price action="delete_multiple" query="id=d92c35c883951310b4397f29feaad30b"/>
+</record_update>

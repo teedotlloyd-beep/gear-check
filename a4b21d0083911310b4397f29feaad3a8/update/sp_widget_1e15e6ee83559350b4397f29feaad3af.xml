@@ -1,0 +1,437 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller = function() {
+  var c = this;
+  c.tab = 'ready';
+  c.busy = false;
+
+  // Send one action to the server, then show the fresh lists
+  function run(input, nextTab) {
+    if (c.busy) return;
+    c.busy = true;
+    c.server.get(input).then(function(response) {
+      var fresh = response.data;
+      for (var key in fresh) c.data[key] = fresh[key];
+      if (!fresh.error) c.tab = nextTab;
+      c.busy = false;
+    }, function() {
+      c.data.message = '';
+      c.data.error = 'That did not go through. Please refresh and try again.';
+      c.busy = false;
+    });
+  }
+
+  c.issue = function(request) {
+    run({ action: 'issue', request: request.id, gear: request.pick || '' }, 'issued');
+  };
+
+  c.checkIn = function(gear) {
+    run({ action: 'checkIn', gear: gear.id }, 'issued');
+  };
+
+  // Charts
+  c.donut = function() {
+    var at = 0;
+    var parts = c.data.gearStates.map(function(s) {
+      var from = at;
+      at += s.count / (c.data.total || 1) * 100;
+      return s.color + ' ' + from + '% ' + at + '%';
+    });
+    return 'conic-gradient(' + parts.join(', ') + ')';
+  };
+
+  c.width = function(state) {
+    var most = 1;
+    c.data.requestStates.forEach(function(s) {
+      if (s.count > most) most = s.count;
+    });
+    return (state.count / most * 100) + '%';
+  };
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.gd {&#13;
+  max-width: 1100px;&#13;
+  margin: 0 auto;&#13;
+  padding: 24px 16px 48px;&#13;
+  color: #23272A;&#13;
+  font-family: 'Poppins', 'Helvetica Neue', Arial, sans-serif;&#13;
+  font-size: 16px;&#13;
+}&#13;
+.gd h1, .gd h2, .gd strong { font-weight: 700; }&#13;
+.gd h1 { margin: 8px 0 4px; font-size: 32px; color: #4B5320; }&#13;
+.gd h2 { margin: 0 0 12px; font-size: 22px; color: #4B5320; }&#13;
+.gd p { margin: 0; }&#13;
+.gd a { color: #4B5320; font-weight: 700; text-decoration: underline; }&#13;
+.gd a:focus-visible, .gd button:focus-visible, .gd select:focus-visible { outline: 3px solid #23272A; outline-offset: 3px; }&#13;
+&#13;
+.gd-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 16px; }&#13;
+.gd-tabs button {&#13;
+  min-height: 44px;&#13;
+  padding: 8px 16px;&#13;
+  border: 0;&#13;
+  border-radius: 10px;&#13;
+  background: #EAE5D6;&#13;
+  font-size: 15px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+.gd-tabs button[aria-pressed='true'] { background: #4B5320; color: #FFFFFF; }&#13;
+&#13;
+.gd .gd-note { margin-bottom: 16px; padding: 12px 16px; border-radius: 10px; background: #23272A; color: #FFFFFF; }&#13;
+.gd .gd-error { background: #C62828; }&#13;
+&#13;
+.gd-panel { padding: 24px; border: 1px solid #DDD6C1; border-radius: 16px; background: #FFFFFF; }&#13;
+.gd-row {&#13;
+  display: flex;&#13;
+  align-items: center;&#13;
+  justify-content: space-between;&#13;
+  gap: 12px;&#13;
+  padding: 12px 0;&#13;
+  border-bottom: 1px solid #EAE5D6;&#13;
+}&#13;
+.gd-row:last-child { border-bottom: 0; }&#13;
+.gd-sub { display: block; font-size: 14px; color: #5A5F55; }&#13;
+.gd-issue { display: flex; flex: 0 1 480px; gap: 12px; }&#13;
+.gd-issue select {&#13;
+  flex: 1;&#13;
+  min-width: 0;&#13;
+  min-height: 44px;&#13;
+  padding: 8px 12px;&#13;
+  border: 1px solid #8A8D80;&#13;
+  border-radius: 10px;&#13;
+  background: #FFFFFF;&#13;
+}&#13;
+.gd-btn {&#13;
+  flex: none;&#13;
+  min-height: 44px;&#13;
+  padding: 10px 24px;&#13;
+  border: 0;&#13;
+  border-radius: 12px;&#13;
+  background: #E8590C;&#13;
+  color: #FFFFFF;&#13;
+  font-size: 17px;&#13;
+  font-weight: 700;&#13;
+}&#13;
+.gd-btn:hover { background: #C94A06; }&#13;
+.gd-btn[disabled] { opacity: .6; }&#13;
+.gd-pill { flex: none; padding: 4px 12px; border-radius: 999px; background: #4B5320; color: #FFFFFF; font-size: 13px; font-weight: 700; }&#13;
+.gd-late { background: #C62828; }&#13;
+&#13;
+.gd-board { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }&#13;
+.gd-chart { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }&#13;
+.gd-chart ul { margin: 0; padding: 0; list-style: none; }&#13;
+.gd-chart li { margin: 4px 0; }&#13;
+.gd-chart li i { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; }&#13;
+.gd-donut { position: relative; display: flex; align-items: center; justify-content: center; width: 180px; height: 180px; border-radius: 50%; }&#13;
+.gd-donut::before { content: ''; position: absolute; top: 36px; right: 36px; bottom: 36px; left: 36px; border-radius: 50%; background: #FFFFFF; }&#13;
+.gd-donut strong { position: relative; font-size: 32px; }&#13;
+.gd-bar { display: flex; align-items: center; gap: 12px; margin: 8px 0; font-size: 15px; }&#13;
+.gd-bar span { flex: 0 0 135px; }&#13;
+.gd-bar div { flex: 1; }&#13;
+.gd-bar i { display: block; min-width: 3px; height: 24px; border-radius: 6px; background: #4B5320; }&#13;
+&#13;
+@media (max-width: 767px) {&#13;
+  .gd { padding: 12px 0 32px; }&#13;
+  .gd h1 { font-size: 27px; }&#13;
+  .gd-panel { padding: 18px; }&#13;
+  .gd-board { grid-template-columns: 1fr; }&#13;
+  .gd-stack { flex-direction: column; align-items: stretch; }&#13;
+  .gd-issue { flex: auto; flex-direction: column; }&#13;
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>gear_check_desk</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Gear Check Desk</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+    var REQUEST = 'x_2225490_gear_c_0_gear_request';
+    var GEAR = 'x_2225490_gear_c_0_gear';
+    var today = new GlideDate().getValue();
+
+    // Only people with the manager role can see or do anything here
+    data.allowed = gs.hasRole('x_2225490_gear_c_0.manager');
+    if (!data.allowed) return;
+
+    data.message = '';
+    data.error = '';
+    if (input && input.action == 'issue') issueGear(input.request, input.gear);
+    if (input && input.action == 'checkIn') checkInGear(input.gear);
+    loadLists();
+
+    // Same rules as the Issue Gear button on the request form
+    function issueGear(requestId, gearId) {
+        if (!gearId) {
+            data.error = 'Pick a gear item first.';
+            return;
+        }
+        var request = new GlideRecordSecure(REQUEST);
+        var gear = new GlideRecordSecure(GEAR);
+        if (!request.get(requestId) || request.getValue('state') != 'approved') {
+            data.error = 'That request is no longer waiting to be issued.';
+            return;
+        }
+        if (!gear.get(gearId) || gear.getValue('state') != 'in_stock') {
+            data.error = 'That item is not in stock.';
+            return;
+        }
+        if (!request.canWrite() || !gear.canWrite()) {
+            data.error = 'You do not have access to issue this item.';
+            return;
+        }
+        var days = parseInt(gs.getProperty('x_2225490_gear_c_0.loan_days', '30'), 10);
+        var due = new GlideDateTime();
+        due.addDaysLocalTime(days);
+        gear.setValue('state', 'issued');
+        gear.setValue('assigned_to', request.getValue('requester'));
+        gear.setValue('issued_on', new GlideDateTime().getDate().getValue());
+        gear.setValue('due_back', due.getDate().getValue());
+        gear.update();
+        request.setValue('gear', gearId);
+        request.setValue('state', 'fulfilled');
+        request.update();
+        data.message = 'Issued ' + gear.getDisplayValue('tag') + ' to ' +
+            request.getDisplayValue('requester') + '. Due back ' + due.getDate().getValue() + '.';
+    }
+
+    // Same rules as the Check In button on the request form
+    function checkInGear(gearId) {
+        var gear = new GlideRecordSecure(GEAR);
+        if (!gearId || !gear.get(gearId) || gear.getValue('state') != 'issued') {
+            data.error = 'That item is not checked out.';
+            return;
+        }
+        if (!gear.canWrite()) {
+            data.error = 'You do not have access to check in this item.';
+            return;
+        }
+        gear.setValue('state', 'in_stock');
+        gear.setValue('assigned_to', '');
+        gear.setValue('issued_on', '');
+        gear.setValue('due_back', '');
+        gear.update();
+        // Close the request that this item was issued for, if there is one
+        var request = new GlideRecordSecure(REQUEST);
+        request.addQuery('gear', gearId);
+        request.addQuery('state', 'fulfilled');
+        request.query();
+        while (request.next()) {
+            request.setValue('state', 'returned');
+            request.update();
+        }
+        data.message = 'Checked in ' + gear.getDisplayValue('tag') + '.';
+    }
+
+    function loadLists() {
+        data.issued = [];
+        data.overdue = [];
+        data.stock = [];
+        data.ready = [];
+        data.total = 0;
+        var gearCount = {};
+        var requestCount = {};
+
+        var gear = new GlideRecordSecure(GEAR);
+        gear.orderBy('due_back');
+        gear.orderBy('tag');
+        gear.query();
+        while (gear.next()) {
+            var state = gear.getValue('state');
+            var due = gear.getValue('due_back') || '';
+            var item = {
+                id: gear.getUniqueValue(),
+                name: gear.getDisplayValue('name'),
+                tag: gear.getDisplayValue('tag'),
+                category: gear.getValue('category'),
+                holder: gear.getDisplayValue('assigned_to'),
+                due: gear.getDisplayValue('due_back') || 'not set'
+            };
+            data.total++;
+            gearCount[state] = (gearCount[state] || 0) + 1;
+            if (state == 'in_stock') data.stock.push(item);
+            if (state == 'issued') {
+                data.issued.push(item);
+                if (due !== '' && due < today) data.overdue.push(item);
+            }
+        }
+
+        var request = new GlideRecordSecure(REQUEST);
+        request.orderByDesc('sys_created_on');
+        request.query();
+        while (request.next()) {
+            var label = request.getDisplayValue('state');
+            requestCount[label] = (requestCount[label] || 0) + 1;
+            if (request.getValue('state') == 'approved') {
+                data.ready.push(readyRow(request));
+            }
+        }
+
+        data.gearStates = [{
+                label: 'In stock',
+                count: gearCount.in_stock || 0,
+                color: '#4B5320'
+            },
+            {
+                label: 'Issued',
+                count: gearCount.issued || 0,
+                color: '#CDBE91'
+            },
+            {
+                label: 'Retired',
+                count: gearCount.retired || 0,
+                color: '#8A8D80'
+            }
+        ];
+        data.requestStates = ['New', 'Pending approval', 'Approved', 'Rejected', 'Fulfilled', 'Returned'].map(function(name) {
+            return {
+                label: name,
+                count: requestCount[name] || 0
+            };
+        });
+    }
+
+    // One approved request, with matching stock listed first
+    function readyRow(request) {
+        var category = request.getValue('category');
+        var same = [];
+        var other = [];
+        data.stock.forEach(function(g) {
+            var option = {
+                id: g.id,
+                label: g.tag + ' - ' + g.name
+            };
+            if (g.category == category) same.push(option);
+            else other.push(option);
+        });
+        return {
+            id: request.getUniqueValue(),
+            number: request.getDisplayValue('number'),
+            requester: request.getDisplayValue('requester'),
+            category: request.getDisplayValue('category'),
+            cost: request.getDisplayValue('estimated_cost'),
+            reason: request.getDisplayValue('reason'),
+            options: same.concat(other),
+            pick: same.length ? same[0].id : null
+        };
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 19:09:34</sys_created_on>
+        <sys_id>1e15e6ee83559350b4397f29feaad3af</sys_id>
+        <sys_mod_count>1</sys_mod_count>
+        <sys_name>Gear Check Desk</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sp_widget_1e15e6ee83559350b4397f29feaad3af</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 19:12:11</sys_updated_on>
+        <template><![CDATA[<div class="gd" ng-if="!data.allowed">
+  <section class="gd-panel">
+    <h1>Gear desk</h1>
+    <p>This page is for the gear team.</p>
+    <a href="?id=gear_home">Back to home</a>
+  </section>
+</div>
+
+<div class="gd" ng-if="data.allowed">
+  <a class="gd-back" href="?id=gear_home">Back to home</a>
+  <h1>Gear desk</h1>
+  <p>Issue gear, check it in, and see what is out.</p>
+
+  <div class="gd-tabs" role="group" aria-label="Lists">
+    <button type="button" ng-click="c.tab = 'ready'" aria-pressed="{{c.tab == 'ready'}}">Ready to issue ({{data.ready.length}})</button>
+    <button type="button" ng-click="c.tab = 'issued'" aria-pressed="{{c.tab == 'issued'}}">Issued ({{data.issued.length}})</button>
+    <button type="button" ng-click="c.tab = 'overdue'" aria-pressed="{{c.tab == 'overdue'}}">Overdue ({{data.overdue.length}})</button>
+    <button type="button" ng-click="c.tab = 'stock'" aria-pressed="{{c.tab == 'stock'}}">In stock ({{data.stock.length}})</button>
+    <button type="button" ng-click="c.tab = 'board'" aria-pressed="{{c.tab == 'board'}}">Dashboard</button>
+  </div>
+
+  <div role="status">
+    <p class="gd-note" ng-if="data.message">{{data.message}}</p>
+    <p class="gd-note gd-error" ng-if="data.error">{{data.error}}</p>
+  </div>
+
+  <section class="gd-panel" ng-if="c.tab == 'ready'">
+    <p ng-if="!data.ready.length">No approved requests are waiting.</p>
+    <div class="gd-row gd-stack" ng-repeat="r in data.ready track by r.id">
+      <div>
+        <strong>{{r.requester}}: {{r.category}}</strong>
+        <span class="gd-sub">{{r.number}} &middot; {{r.cost}} &middot; {{r.reason}}</span>
+      </div>
+      <div class="gd-issue">
+        <select ng-model="r.pick" ng-options="g.id as g.label for g in r.options" aria-label="Gear for {{r.number}}">
+          <option value="">Pick an item</option>
+        </select>
+        <button type="button" class="gd-btn" ng-click="c.issue(r)" ng-disabled="c.busy">Issue gear</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gd-panel" ng-if="c.tab == 'issued'">
+    <p ng-if="!data.issued.length">Everything is back in stock.</p>
+    <div class="gd-row" ng-repeat="g in data.issued track by g.id">
+      <div>
+        <strong>{{g.name}}</strong>
+        <span class="gd-sub">{{g.tag}} &middot; {{g.holder}} &middot; Due back {{g.due}}</span>
+      </div>
+      <button type="button" class="gd-btn" ng-click="c.checkIn(g)" ng-disabled="c.busy" aria-label="Check in {{g.tag}}">Check in</button>
+    </div>
+  </section>
+
+  <section class="gd-panel" ng-if="c.tab == 'overdue'">
+    <p ng-if="!data.overdue.length">Nothing is overdue.</p>
+    <div class="gd-row" ng-repeat="g in data.overdue track by g.id">
+      <div>
+        <strong>{{g.name}}</strong>
+        <span class="gd-sub">{{g.tag}} &middot; {{g.holder}} &middot; Due back {{g.due}}</span>
+      </div>
+      <span class="gd-pill gd-late">Overdue</span>
+    </div>
+    <p class="gd-sub" ng-if="data.overdue.length">A reminder email goes out every morning until the gear is back.</p>
+  </section>
+
+  <section class="gd-panel" ng-if="c.tab == 'stock'">
+    <p ng-if="!data.stock.length">Nothing is in stock.</p>
+    <div class="gd-row" ng-repeat="g in data.stock track by g.id">
+      <div>
+        <strong>{{g.name}}</strong>
+        <span class="gd-sub">{{g.tag}}</span>
+      </div>
+      <span class="gd-pill">In stock</span>
+    </div>
+  </section>
+
+  <div class="gd-board" ng-if="c.tab == 'board'">
+    <section class="gd-panel">
+      <h2>Gear by state</h2>
+      <div class="gd-chart">
+        <div class="gd-donut" ng-style="{'background-image': c.donut()}"><strong>{{data.total}}</strong></div>
+        <ul>
+          <li ng-repeat="s in data.gearStates"><i ng-style="{'background-color': s.color}"></i>{{s.label}}: <strong>{{s.count}}</strong></li>
+        </ul>
+      </div>
+    </section>
+    <section class="gd-panel">
+      <h2>Requests by state</h2>
+      <div class="gd-bar" ng-repeat="s in data.requestStates">
+        <span>{{s.label}}</span>
+        <div><i ng-style="{'width': c.width(s)}"></i></div>
+        <strong>{{s.count}}</strong>
+      </div>
+    </section>
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

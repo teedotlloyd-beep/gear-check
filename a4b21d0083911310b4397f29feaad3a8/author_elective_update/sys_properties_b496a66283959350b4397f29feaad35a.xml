@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties">
+    <sys_properties action="DELETE">
+        <choices/>
+        <description>If true, portal css would be in rem units</description>
+        <ignore_cache>true</ignore_cache>
+        <is_private>false</is_private>
+        <name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</name>
+        <read_roles/>
+        <suffix/>
+        <sys_class_name>sys_properties</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 19:14:31</sys_created_on>
+        <sys_id>b496a66283959350b4397f29feaad35a</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sys_properties_b496a66283959350b4397f29feaad35a</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 19:14:31</sys_updated_on>
+        <type>boolean</type>
+        <value>true</value>
+        <write_roles/>
+    </sys_properties>
+    <sys_translated_text action="DELETE" query="documentkey=b496a66283959350b4397f29feaad35a"/>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</application>
+        <file_path/>
+        <instance_id>439668563be14bd4baf6048aa4e45aa7</instance_id>
+        <instance_name>dev409574</instance_name>
+        <name>sys_properties_b496a66283959350b4397f29feaad35a</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties"><sys_properties action="INSERT_OR_UPDATE"><choices/><description>If true, portal css would be in rem units</description><ignore_cache>true</ignore_cache><is_private>false</is_private><name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</name><read_roles/><suffix/><sys_class_name>sys_properties</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-24 19:14:31</sys_created_on><sys_id>b496a66283959350b4397f29feaad35a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</sys_name><sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package><sys_policy/><sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope><sys_update_name>sys_properties_b496a66283959350b4397f29feaad35a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-24 19:14:31</sys_updated_on><type>boolean</type><value>true</value><write_roles/></sys_properties><sys_translated_text action="delete_multiple" query="documentkey=b496a66283959350b4397f29feaad35a"/></record_update>]]></payload>
+        <payload_hash>-945634828</payload_hash>
+        <record_name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</record_name>
+        <reverted_from/>
+        <source>a0b21d0083911310b4397f29feaad3bb</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 19:14:32</sys_created_on>
+        <sys_id>0d96a2a283959350b4397f29feaad360</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a2a979f6a10000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 19:14:32</sys_updated_on>
+        <type>System Property</type>
+        <update_guid>4996a662219593508177ba8a237d935f</update_guid>
+        <update_guid_history>4996a662219593508177ba8a237d935f:-945634828</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-24 19:19:26</sys_created_on>
+        <sys_db_object display_value="" name="sys_properties">sys_properties</sys_db_object>
+        <sys_id>06a5b985ebe3472880ca4ecb89c54544</sys_id>
+        <sys_metadata>b496a66283959350b4397f29feaad35a</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>glide.service_portal.resize_text.gear_desk.enable_rem_conversion</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_scope_delete display_value="">208b91d814c243d1ad0f0ed854873ba1</sys_scope_delete>
+        <sys_update_name>sys_properties_b496a66283959350b4397f29feaad35a</sys_update_name>
+        <sys_update_version display_value="sys_properties_b496a66283959350b4397f29feaad35a">0d96a2a283959350b4397f29feaad360</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 19:19:26</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

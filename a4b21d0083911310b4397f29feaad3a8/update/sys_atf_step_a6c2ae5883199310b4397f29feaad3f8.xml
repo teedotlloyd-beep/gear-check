@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step">
+    <sys_atf_step action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <callable_outputs/>
+        <copied_from/>
+        <description>Run Server Side Validation Script</description>
+        <display_name>Run Server Side Script</display_name>
+        <inputs/>
+        <mugshots_cache_json/>
+        <notes/>
+        <order>3</order>
+        <step_config display_value="Run Server Side Script">41de4a935332120028bc29cac2dc349a</step_config>
+        <sys_class_name>sys_atf_step</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:12:24</sys_created_on>
+        <sys_id>a6c2ae5883199310b4397f29feaad3f8</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_name>Run Server Side Script</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sys_atf_step_a6c2ae5883199310b4397f29feaad3f8</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 15:26:26</sys_updated_on>
+        <table/>
+        <test display_value="Requests over 200 go to the manager">5e426e1883199310b4397f29feaad36f</test>
+        <timeout/>
+        <warning_message/>
+    </sys_atf_step>
+    <sys_variable_value action="delete_multiple" query="document_key=a6c2ae5883199310b4397f29feaad3f8"/>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>a6c2ae5883199310b4397f29feaad3f8</document_key>
+        <order>100</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:12:24</sys_created_on>
+        <sys_id>25f2aad483199310b4397f29feaad32f</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-17 19:12:24</sys_updated_on>
+        <value>3.1</value>
+        <variable display_value="Jasmine version">42f2564b73031300440211d8faf6a777</variable>
+    </sys_variable_value>
+    <sys_variable_value action="INSERT_OR_UPDATE">
+        <document>sys_atf_step</document>
+        <document_key>a6c2ae5883199310b4397f29feaad3f8</document_key>
+        <order>200</order>
+        <sys_class_name>sys_variable_value</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-17 19:12:24</sys_created_on>
+        <sys_id>a9f2aad483199310b4397f29feaad32f</sys_id>
+        <sys_mod_count>2</sys_mod_count>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-24 15:26:26</sys_updated_on>
+        <value>(function(outputs, steps, params, stepResult, assertEqual) {&#13;
+    var TABLE = 'x_2225490_gear_c_0_gear_request';&#13;
+    var COST = 400;&#13;
+    var APPROVER = 'Marcus Manager';&#13;
+    var MAX_WAIT_MS = 15000;&#13;
+&#13;
+    // Create the request as the impersonated user (Elena)&#13;
+    var req = new GlideRecord(TABLE);&#13;
+    req.initialize();&#13;
+    req.setValue('requester', gs.getUserID());&#13;
+    req.setValue('category', 'headset');&#13;
+    req.setValue('quantity', 1);&#13;
+    req.setValue('reason', 'ATF manager approval test');&#13;
+    req.setValue('estimated_cost', 'USD;' + COST);&#13;
+    var id = req.insert();&#13;
+&#13;
+    if (!id) {&#13;
+        stepResult.setOutputMessage('The request was not created.');&#13;
+        return false;&#13;
+    }&#13;
+&#13;
+    // Check every half second until the flow sends it to the manager or time runs out&#13;
+    var start = new GlideDateTime().getNumericValue();&#13;
+    var now = start;&#13;
+    var lastCheck = 0;&#13;
+    var number = '',&#13;
+        cost = 0,&#13;
+        state = '',&#13;
+        approver = '';&#13;
+&#13;
+    while (now - start &lt; MAX_WAIT_MS) {&#13;
+        if (now - lastCheck &gt;= 500) {&#13;
+            lastCheck = now;&#13;
+            var check = new GlideRecord(TABLE);&#13;
+            if (check.get(id)) {&#13;
+                number = check.getValue('number');&#13;
+                cost = parseFloat(String(check.getValue('estimated_cost')).split(';').pop());&#13;
+                state = check.getDisplayValue('state');&#13;
+                approver = check.getDisplayValue('approver') || '';&#13;
+            }&#13;
+            if (state == 'Pending approval' &amp;&amp; approver) {&#13;
+                break;&#13;
+            }&#13;
+        }&#13;
+        now = new GlideDateTime().getNumericValue();&#13;
+    }&#13;
+&#13;
+    var passed = cost == COST &amp;&amp; state == 'Pending approval' &amp;&amp; approver == APPROVER;&#13;
+    stepResult.setOutputMessage((passed ? 'PASS: ' : 'FAIL: ') + number +&#13;
+        ' | cost: ' + cost + ' | state: ' + state +&#13;
+        ' | approver: ' + (approver || 'none'));&#13;
+    return passed;&#13;
+})(outputs, steps, params, stepResult, assertEqual);</value>
+        <variable display_value="Test script">989d9e235324220002c6435723dc3484</variable>
+    </sys_variable_value>
+</record_update>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="5a399d0c83911310b4397f29feaad338" label="Gear Request" max_length="40" name="x_2225490_gear_c_0_gear_request" type="collection">
+        <element label="Reason" max_length="1000" name="reason" type="string"/>
+        <element label="Estimated cost" max_length="40" name="estimated_cost" type="currency"/>
+        <element choice="1" label="Category" mandatory="true" max_length="40" name="category" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Badge" sequence="2" value="badge"/>
+                <element inactive_on_update="false" label="Other" sequence="3" value="other"/>
+                <element inactive_on_update="false" label="Headset" sequence="1" value="headset"/>
+                <element inactive_on_update="false" label="Laptop" sequence="0" value="laptop"/>
+            </choice>
+        </element>
+        <element default="javascript:gs.getUserID()" dynamic_default_value="90d1921e5f510100a9ad2572f2b477fe" label="Requester" max_length="32" name="requester" reference="sys_user" type="reference" use_dynamic_default="true"/>
+        <element attributes="ref_ac_columns=tag;category" label="Gear" max_length="32" name="gear" reference="x_2225490_gear_c_0_gear" reference_qual="state=in_stock^EQ" reference_qual_condition="state=in_stock^EQ" type="reference"/>
+        <element default="1" label="Quantity" max_length="255" name="quantity" type="integer"/>
+        <element attributes="edge_encryption_enabled=true" default="javascript:global.getNextObjNumberPadded();" label="Number" max_length="40" name="number" type="string"/>
+        <element choice="3" default="new" label="State" max_length="255" name="state" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Returned" sequence="5" value="returned"/>
+                <element inactive_on_update="false" label="Rejected" sequence="3" value="rejected"/>
+                <element inactive_on_update="false" label="Pending approval" sequence="1" value="pending_approval"/>
+                <element inactive_on_update="false" label="New" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="Fulfilled" sequence="4" value="fulfilled"/>
+                <element inactive_on_update="false" label="Approved" sequence="2" value="approved"/>
+            </choice>
+        </element>
+        <element label="Approver" max_length="32" name="approver" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="approver"/>
+        </index>
+        <index name="index2">
+            <element name="gear"/>
+        </index>
+        <index name="index3">
+            <element name="requester"/>
+        </index>
+    </element>
+</database>

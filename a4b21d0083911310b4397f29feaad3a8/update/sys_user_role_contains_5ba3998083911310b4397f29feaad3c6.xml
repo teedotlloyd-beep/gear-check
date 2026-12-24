@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role_contains">
+    <sys_user_role_contains action="INSERT_OR_UPDATE">
+        <contains display_value="x_2225490_gear_c_0.user" name="x_2225490_gear_c_0.user">b4b21d0083911310b4397f29feaad3f8</contains>
+        <role display_value="x_2225490_gear_c_0.manager" name="x_2225490_gear_c_0.manager">ecb21d0083911310b4397f29feaad3de</role>
+        <sys_class_name>sys_user_role_contains</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-16 18:47:30</sys_created_on>
+        <sys_id>5ba3998083911310b4397f29feaad3c6</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2225490_gear_c_0.user.x_2225490_gear_c_0.manager</sys_name>
+        <sys_package display_value="Gear Check" source="x_2225490_gear_c_0">a4b21d0083911310b4397f29feaad3a8</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Gear Check">a4b21d0083911310b4397f29feaad3a8</sys_scope>
+        <sys_update_name>sys_user_role_contains_5ba3998083911310b4397f29feaad3c6</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-16 18:47:30</sys_updated_on>
+    </sys_user_role_contains>
+</record_update>
